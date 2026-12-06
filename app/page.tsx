@@ -98,10 +98,10 @@ function MenuButton({ onClick, icon, label, sub }: {
       }}
     >
       {/* Corner marks */}
-      <span className="absolute top-[-1px] left-[-1px] w-3 h-3 border-t-2 border-l-2 border-[rgba(198, 148, 47, 0.7)] pointer-events-none" />
-      <span className="absolute top-[-1px] right-[-1px] w-3 h-3 border-t-2 border-r-2 border-[rgba(198, 148, 47, 0.7)] pointer-events-none" />
-      <span className="absolute bottom-[-1px] left-[-1px] w-3 h-3 border-b-2 border-l-2 border-[rgba(198, 148, 47, 0.7)] pointer-events-none" />
-      <span className="absolute bottom-[-1px] right-[-1px] w-3 h-3 border-b-2 border-r-2 border-[rgba(198, 148, 47, 0.7)] pointer-events-none" />
+      <span className="absolute top-[-1px] left-[-1px] w-3 h-3 border-t-2 border-l-2 border-[#4a3524] pointer-events-none" />
+      <span className="absolute top-[-1px] right-[-1px] w-3 h-3 border-t-2 border-r-2 border-[#4a3524] pointer-events-none" />
+      <span className="absolute bottom-[-1px] left-[-1px] w-3 h-3 border-b-2 border-l-2 border-[#4a3524] pointer-events-none" />
+      <span className="absolute bottom-[-1px] right-[-1px] w-3 h-3 border-b-2 border-r-2 border-[#4a3524] pointer-events-none" />
       {/* Hover overlay */}
       <span className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none"
         style={{ background: 'rgba(198, 112, 47, 0.08)' }} />
@@ -179,7 +179,7 @@ function HomeInner() {
 
   const PLAYER_OPTIONS = [2, 3, 4, 5, 6];
 
-  const inputCls = "w-full px-3 py-2.5 rounded text-[#5c4733] text-sm border focus:outline-none focus:border-[rgba(198, 148, 47, 0.7)] transition-colors";
+  const inputCls = "w-full px-3 py-2.5 rounded text-[#5c4733] text-sm border focus:outline-none focus:border-[#4a3524] transition-colors";
   const inputStyle = { background: 'rgba(255, 243, 214, 0.5)', borderColor: 'rgba(198, 112, 47, 0.4)', color: '#4a3524' };
 
   return (

@@ -112,10 +112,10 @@ export default function CardDisplay({ character, faceDown, small, selected, onCl
         className={`${h} rounded relative flex items-center justify-center cursor-default select-none`}
         style={{ background: '#f6eacd', border: '1px solid rgba(198, 112, 47, 0.35)' }}
       >
-        <span className="absolute top-[-1px] left-[-1px] w-2 h-2 border-t border-l border-[rgba(198, 148, 47, 0.5)] pointer-events-none" />
-        <span className="absolute top-[-1px] right-[-1px] w-2 h-2 border-t border-r border-[rgba(198, 148, 47, 0.5)] pointer-events-none" />
-        <span className="absolute bottom-[-1px] left-[-1px] w-2 h-2 border-b border-l border-[rgba(198, 148, 47, 0.5)] pointer-events-none" />
-        <span className="absolute bottom-[-1px] right-[-1px] w-2 h-2 border-b border-r border-[rgba(198, 148, 47, 0.5)] pointer-events-none" />
+        <span className="absolute top-[-1px] left-[-1px] w-2 h-2 border-t border-l border-[#4a3524] pointer-events-none" />
+        <span className="absolute top-[-1px] right-[-1px] w-2 h-2 border-t border-r border-[#4a3524] pointer-events-none" />
+        <span className="absolute bottom-[-1px] left-[-1px] w-2 h-2 border-b border-l border-[#4a3524] pointer-events-none" />
+        <span className="absolute bottom-[-1px] right-[-1px] w-2 h-2 border-b border-r border-[#4a3524] pointer-events-none" />
         {/* Decorative diamond lattice */}
         <svg width={small ? 22 : 32} height={small ? 22 : 32} viewBox="0 0 28 28" fill="none">
           <path d="M14 2 L26 14 L14 26 L2 14 Z" stroke="rgba(198, 112, 47, 0.35)" strokeWidth="1.2" />

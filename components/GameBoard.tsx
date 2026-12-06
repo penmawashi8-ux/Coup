@@ -803,10 +803,10 @@ export default function GameBoard({ roomId, playerId, initialState, isOnline }: 
                 {/* Corner accents for active turn */}
                 {isCurrentTurn && !isElim && (
                   <>
-                    <span className="absolute top-[-1px] left-[-1px] w-3 h-3 border-t-2 border-l-2 border-[rgba(198, 148, 47, 0.6)] pointer-events-none" />
-                    <span className="absolute top-[-1px] right-[-1px] w-3 h-3 border-t-2 border-r-2 border-[rgba(198, 148, 47, 0.6)] pointer-events-none" />
-                    <span className="absolute bottom-[-1px] left-[-1px] w-3 h-3 border-b-2 border-l-2 border-[rgba(198, 148, 47, 0.6)] pointer-events-none" />
-                    <span className="absolute bottom-[-1px] right-[-1px] w-3 h-3 border-b-2 border-r-2 border-[rgba(198, 148, 47, 0.6)] pointer-events-none" />
+                    <span className="absolute top-[-1px] left-[-1px] w-3 h-3 border-t-2 border-l-2 border-[#4a3524] pointer-events-none" />
+                    <span className="absolute top-[-1px] right-[-1px] w-3 h-3 border-t-2 border-r-2 border-[#4a3524] pointer-events-none" />
+                    <span className="absolute bottom-[-1px] left-[-1px] w-3 h-3 border-b-2 border-l-2 border-[#4a3524] pointer-events-none" />
+                    <span className="absolute bottom-[-1px] right-[-1px] w-3 h-3 border-b-2 border-r-2 border-[#4a3524] pointer-events-none" />
                   </>
                 )}
                 <div className="flex items-center justify-between mb-2">

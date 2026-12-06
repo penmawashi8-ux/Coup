@@ -103,7 +103,7 @@ function LobbyInner() {
     doJoin(code);
   }
 
-  const inputCls = 'w-full px-3 py-2.5 rounded text-[#5c4733] text-sm border focus:outline-none focus:border-[rgba(198, 148, 47, 0.7)] transition-colors';
+  const inputCls = 'w-full px-3 py-2.5 rounded text-[#5c4733] text-sm border focus:outline-none focus:border-[#4a3524] transition-colors';
   const inputStyle = { background: 'rgba(255, 243, 214, 0.5)', borderColor: 'rgba(198, 112, 47, 0.4)', color: '#4a3524' };
 
   return (
