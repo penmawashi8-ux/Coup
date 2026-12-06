@@ -1,16 +1,20 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Zen_Kaku_Gothic_New, Zen_Maru_Gothic } from "next/font/google";
 import "./globals.css";
 import VersionBanner from "@/components/VersionBanner";
 import HandoffBridge from "@/components/HandoffBridge";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+// 本文・UI
+const bodyFont = Zen_Kaku_Gothic_New({
+  variable: "--font-body",
+  weight: ["400", "500", "700"],
   subsets: ["latin"],
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
+// 見出し・ゲーム名。本文と役割を分ける
+const headFont = Zen_Maru_Gothic({
+  variable: "--font-head",
+  weight: ["700", "900"],
   subsets: ["latin"],
 });
 
@@ -61,7 +65,7 @@ export default function RootLayout({
   return (
     <html
       lang="ja"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      className={`${bodyFont.variable} ${headFont.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
         {children}

@@ -16,7 +16,7 @@ export default function OGImage() {
           flexDirection: 'column',
           alignItems: 'center',
           justifyContent: 'center',
-          background: '#080503',
+          background: '#fbefd2',
           position: 'relative',
           overflow: 'hidden',
         }}
@@ -27,7 +27,7 @@ export default function OGImage() {
             position: 'absolute',
             top: 0, left: 0, right: 0, bottom: 0,
             background:
-              'radial-gradient(ellipse 90% 60% at 50% -5%, rgba(180,83,9,0.75) 0%, rgba(120,53,15,0.25) 45%, transparent 70%)',
+              'rgba(198, 101, 47, 0.25)',
           }}
         />
 
@@ -36,11 +36,11 @@ export default function OGImage() {
           style={{
             fontSize: 160,
             fontWeight: 900,
-            color: '#f59e0b',
+            color: '#5c4733',
             letterSpacing: '0.22em',
             lineHeight: 1,
             position: 'relative',
-            textShadow: '0 0 80px rgba(217,119,6,0.9), 0 0 160px rgba(180,83,9,0.4)',
+            textShadow: '0 0 80px rgba(198, 128, 47, 0.9), 0 0 160px rgba(198, 112, 47, 0.4)',
           }}
         >
           謀略
@@ -56,11 +56,11 @@ export default function OGImage() {
             position: 'relative',
           }}
         >
-          <div style={{ width: 160, height: 1, background: 'rgba(180,83,9,0.5)' }} />
-          <div style={{ fontSize: 32, color: 'rgba(180,83,9,0.7)', letterSpacing: '0.3em' }}>
+          <div style={{ width: 160, height: 1, background: 'rgba(198, 112, 47, 0.5)' }} />
+          <div style={{ fontSize: 32, color: '#5c4733', letterSpacing: '0.3em' }}>
             ブラフ × 心理戦カードゲーム
           </div>
-          <div style={{ width: 160, height: 1, background: 'rgba(180,83,9,0.5)' }} />
+          <div style={{ width: 160, height: 1, background: 'rgba(198, 112, 47, 0.5)' }} />
         </div>
 
         {/* Characters */}
@@ -70,7 +70,7 @@ export default function OGImage() {
             gap: 32,
             marginTop: 40,
             fontSize: 22,
-            color: 'rgba(217,180,120,0.45)',
+            color: '#5c4733',
             letterSpacing: '0.25em',
             position: 'relative',
           }}
@@ -84,7 +84,7 @@ export default function OGImage() {
             position: 'absolute',
             bottom: 40,
             fontSize: 20,
-            color: 'rgba(120,53,15,0.7)',
+            color: '#5c4733',
             letterSpacing: '0.15em',
           }}
         >

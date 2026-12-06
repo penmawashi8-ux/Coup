@@ -34,17 +34,17 @@ export default function VersionBanner() {
 
   return (
     <div className="fixed bottom-4 left-0 right-0 z-50 flex justify-center px-4 pointer-events-none">
-      <div className="bg-gray-900 border border-amber-500 text-white rounded-xl px-4 py-3 shadow-xl flex items-center gap-3 pointer-events-auto max-w-sm w-full">
+      <div className="bg-[#594432] border border-[#c6942f] text-[#5c4733] rounded-xl px-4 py-3 shadow-xl flex items-center gap-3 pointer-events-auto max-w-sm w-full">
         <span className="text-sm flex-1">新しいバージョンが利用できます</span>
         <button
           onClick={() => window.location.reload()}
-          className="bg-amber-500 hover:bg-amber-400 text-black text-sm font-bold px-3 py-1.5 rounded-lg shrink-0"
+          className="bg-[#c6942f] hover:bg-[#c6942f] text-[#5c4733] text-sm font-bold px-3 py-1.5 rounded-lg shrink-0"
         >
           更新
         </button>
         <button
           onClick={() => setShow(false)}
-          className="text-gray-500 hover:text-gray-300 text-lg leading-none shrink-0"
+          className="text-[#5c4733] hover:text-[#5c4733] text-lg leading-none shrink-0"
         >
           ×
         </button>

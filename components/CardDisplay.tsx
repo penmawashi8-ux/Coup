@@ -84,11 +84,11 @@ const charIcons = {
 };
 
 const charConfig: Record<Character, { grad: string; glow: string; border: string }> = {
-  将軍: { grad: 'from-purple-900 to-purple-950', glow: 'rgba(147,51,234,0.55)',  border: 'rgba(147,51,234,0.55)' },
-  刺客: { grad: 'from-zinc-700 to-zinc-950',    glow: 'rgba(161,161,170,0.45)', border: 'rgba(113,113,122,0.5)'  },
-  海賊: { grad: 'from-blue-800 to-blue-950',    glow: 'rgba(59,130,246,0.55)',  border: 'rgba(59,130,246,0.55)'  },
-  忍者: { grad: 'from-amber-700 to-amber-950',  glow: 'rgba(245,158,11,0.6)',   border: 'rgba(245,158,11,0.65)'  },
-  女王: { grad: 'from-rose-800 to-rose-950',    glow: 'rgba(239,68,68,0.55)',   border: 'rgba(239,68,68,0.55)'   },
+  将軍: { grad: 'from-[#8844b1] to-[#8844b1]', glow: 'rgba(126, 47, 198, 0.55)',  border: 'rgba(126, 47, 198, 0.55)' },
+  刺客: { grad: 'from-zinc-700 to-zinc-950',    glow: 'rgba(138, 120, 98, 0.45)', border: 'rgba(172, 155, 132, 0.5)'  },
+  海賊: { grad: 'from-[#3575bf] to-[#3575bf]',    glow: 'rgba(47, 104, 198, 0.55)',  border: 'rgba(47, 104, 198, 0.55)'  },
+  忍者: { grad: 'from-[#c6942f] to-[#c6942f]',  glow: 'rgba(198, 142, 47, 0.6)',   border: 'rgba(198, 142, 47, 0.65)'  },
+  女王: { grad: 'from-[#c0355c] to-[#c0355c]',    glow: 'rgba(198, 47, 47, 0.55)',   border: 'rgba(198, 47, 47, 0.55)'   },
 };
 
 interface Props {
@@ -110,21 +110,21 @@ export default function CardDisplay({ character, faceDown, small, selected, onCl
     return (
       <div
         className={`${h} rounded relative flex items-center justify-center cursor-default select-none`}
-        style={{ background: 'linear-gradient(145deg, #1c1208 0%, #090604 100%)', border: '1px solid rgba(180,83,9,0.35)' }}
+        style={{ background: '#f6eacd', border: '1px solid rgba(198, 112, 47, 0.35)' }}
       >
-        <span className="absolute top-[-1px] left-[-1px] w-2 h-2 border-t border-l border-amber-700/50 pointer-events-none" />
-        <span className="absolute top-[-1px] right-[-1px] w-2 h-2 border-t border-r border-amber-700/50 pointer-events-none" />
-        <span className="absolute bottom-[-1px] left-[-1px] w-2 h-2 border-b border-l border-amber-700/50 pointer-events-none" />
-        <span className="absolute bottom-[-1px] right-[-1px] w-2 h-2 border-b border-r border-amber-700/50 pointer-events-none" />
+        <span className="absolute top-[-1px] left-[-1px] w-2 h-2 border-t border-l border-[rgba(198, 148, 47, 0.5)] pointer-events-none" />
+        <span className="absolute top-[-1px] right-[-1px] w-2 h-2 border-t border-r border-[rgba(198, 148, 47, 0.5)] pointer-events-none" />
+        <span className="absolute bottom-[-1px] left-[-1px] w-2 h-2 border-b border-l border-[rgba(198, 148, 47, 0.5)] pointer-events-none" />
+        <span className="absolute bottom-[-1px] right-[-1px] w-2 h-2 border-b border-r border-[rgba(198, 148, 47, 0.5)] pointer-events-none" />
         {/* Decorative diamond lattice */}
         <svg width={small ? 22 : 32} height={small ? 22 : 32} viewBox="0 0 28 28" fill="none">
-          <path d="M14 2 L26 14 L14 26 L2 14 Z" stroke="rgba(180,83,9,0.35)" strokeWidth="1.2" />
-          <path d="M14 7 L21 14 L14 21 L7 14 Z" stroke="rgba(180,83,9,0.28)" strokeWidth="1" />
-          <circle cx="14" cy="14" r="2.5" fill="rgba(180,83,9,0.22)" />
-          <circle cx="14" cy="2"  r="1.2" fill="rgba(180,83,9,0.18)" />
-          <circle cx="14" cy="26" r="1.2" fill="rgba(180,83,9,0.18)" />
-          <circle cx="2"  cy="14" r="1.2" fill="rgba(180,83,9,0.18)" />
-          <circle cx="26" cy="14" r="1.2" fill="rgba(180,83,9,0.18)" />
+          <path d="M14 2 L26 14 L14 26 L2 14 Z" stroke="rgba(198, 112, 47, 0.35)" strokeWidth="1.2" />
+          <path d="M14 7 L21 14 L14 21 L7 14 Z" stroke="rgba(198, 112, 47, 0.28)" strokeWidth="1" />
+          <circle cx="14" cy="14" r="2.5" fill="rgba(198, 112, 47, 0.22)" />
+          <circle cx="14" cy="2"  r="1.2" fill="rgba(198, 112, 47, 0.18)" />
+          <circle cx="14" cy="26" r="1.2" fill="rgba(198, 112, 47, 0.18)" />
+          <circle cx="2"  cy="14" r="1.2" fill="rgba(198, 112, 47, 0.18)" />
+          <circle cx="26" cy="14" r="1.2" fill="rgba(198, 112, 47, 0.18)" />
         </svg>
       </div>
     );
@@ -146,11 +146,11 @@ export default function CardDisplay({ character, faceDown, small, selected, onCl
       `}
       style={{
         border: selected
-          ? '2px solid rgba(251,191,36,0.9)'
+          ? '2px solid rgba(198, 156, 47, 0.9)'
           : dead
-          ? '1px solid rgba(75,85,99,0.3)'
+          ? '1px solid rgba(193, 178, 153, 0.3)'
           : `1px solid ${cfg.border}`,
-        boxShadow: !dead && !selected ? 'inset 0 0 20px rgba(0,0,0,0.5)' : undefined,
+        boxShadow: !dead && !selected ? 'inset 0 0 20px rgba(255, 243, 214, 0.5)' : undefined,
       }}
     >
       {!dead && (
@@ -161,10 +161,10 @@ export default function CardDisplay({ character, faceDown, small, selected, onCl
           <span className="absolute bottom-[-1px] right-[-1px] w-1.5 h-1.5 border-b border-r pointer-events-none" style={{ borderColor: cfg.border }} />
         </>
       )}
-      <div style={{ color: 'rgba(255,255,255,0.92)', filter: dead ? undefined : `drop-shadow(0 0 7px ${cfg.glow})` }}>
+      <div style={{ color: '#5c4733', filter: dead ? undefined : `drop-shadow(0 0 7px ${cfg.glow})` }}>
         <Icon size={iconSize} />
       </div>
-      <span className={`font-bold ${small ? 'text-xs' : 'text-sm'} text-center px-1`} style={{ color: 'rgba(255,255,255,0.85)' }}>
+      <span className={`font-bold ${small ? 'text-xs' : 'text-sm'} text-center px-1`} style={{ color: '#5c4733' }}>
         {character}
       </span>
     </div>

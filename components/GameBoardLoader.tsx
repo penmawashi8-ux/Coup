@@ -53,7 +53,7 @@ export default function GameBoardLoader({ roomId, playerId, serverState, isOnlin
 
   if (!resolved) {
     return (
-      <div style={{ padding: '80px 20px', textAlign: 'center', color: 'rgba(255,255,255,0.6)' }}>
+      <div style={{ padding: '80px 20px', textAlign: 'center', color: '#5c4733' }}>
         読み込み中…
       </div>
     );

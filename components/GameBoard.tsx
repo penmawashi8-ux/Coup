@@ -46,14 +46,14 @@ function CoinIcon({ size = 16 }: { size?: number }) {
   return (
     <svg width={size} height={size} viewBox="0 0 24 24" fill="none">
       {/* Coin base */}
-      <circle cx="12" cy="12" r="11" fill="#d97706" />
-      <circle cx="12" cy="12" r="11" stroke="#92400e" strokeWidth="0.8" />
+      <circle cx="12" cy="12" r="11" fill="#c6802f" />
+      <circle cx="12" cy="12" r="11" stroke="#c6682f" strokeWidth="0.8" />
       {/* Inner ring */}
-      <circle cx="12" cy="12" r="8.5" fill="none" stroke="#78350f" strokeWidth="0.6" opacity="0.6" />
+      <circle cx="12" cy="12" r="8.5" fill="none" stroke="#c6652f" strokeWidth="0.6" opacity="0.6" />
       {/* Star motif */}
       <polygon
         points="12,5.5 13.6,9.8 18.3,9.8 14.6,12.5 16.1,16.8 12,14.2 7.9,16.8 9.4,12.5 5.7,9.8 10.4,9.8"
-        fill="#78350f"
+        fill="#c6652f"
         opacity="0.38"
       />
       {/* Light reflection */}
@@ -66,7 +66,7 @@ function CoinBadge({ n }: { n: number }) {
   return (
     <span
       className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded font-mono font-bold text-sm"
-      style={{ background: 'rgba(120,53,15,0.4)', border: '1px solid rgba(180,83,9,0.5)', color: '#fbbf24' }}
+      style={{ background: 'rgba(198, 101, 47, 0.4)', border: '1px solid rgba(198, 112, 47, 0.5)', color: '#5c4733' }}
     >
       <CoinIcon size={16} />
       {n}
@@ -444,24 +444,24 @@ export default function GameBoard({ roomId, playerId, initialState, isOnline }: 
     const humanCount = state.players.filter(p => !p.isCPU).length;
     const cpuOptions = Array.from({ length: 6 }, (_, i) => i).filter(n => humanCount + n >= 2 && humanCount + n <= 6);
     return (
-      <div className="min-h-screen flex items-center justify-center p-4 relative overflow-hidden" style={{ background: '#080503' }}>
-        <div className="absolute inset-0 pointer-events-none" style={{ background: 'radial-gradient(ellipse 80% 55% at 50% -8%, rgba(180,83,9,0.4) 0%, transparent 65%)' }} />
+      <div className="min-h-screen flex items-center justify-center p-4 relative overflow-hidden" style={{ backgroundColor: '#fff3d6', backgroundImage: 'radial-gradient(#f1ddae 2.5px, transparent 2.6px)', backgroundSize: '18px 18px' }}>
+        <div className="absolute inset-0 pointer-events-none" style={{ background: 'radial-gradient(ellipse 80% 55% at 50% -8%, rgba(198, 112, 47, 0.4) 0%, transparent 65%)' }} />
         <div className="relative z-10 text-center max-w-sm w-full">
           <div className="flex items-center mb-6">
-            <a href="/" className="text-xs transition-colors" style={{ color: 'rgba(180,83,9,0.6)' }}>← 戻る</a>
-            <h1 className="flex-1 font-black tracking-[0.2em]" style={{ fontSize: '1.8rem', color: '#f59e0b', textShadow: '0 0 24px rgba(217,119,6,0.6)' }}>謀略</h1>
+            <a href="/" className="text-xs transition-colors" style={{ color: '#5c4733' }}>← 戻る</a>
+            <h1 className="flex-1 font-black tracking-[0.2em]" style={{ fontSize: '1.8rem', color: '#5c4733', textShadow: '0 0 24px rgba(198, 128, 47, 0.6)' }}>謀略</h1>
           </div>
-          <div className="rounded space-y-4 p-5" style={{ background: 'rgba(0,0,0,0.4)', border: '1px solid rgba(180,83,9,0.35)' }}>
-            <h2 className="font-bold" style={{ color: 'rgba(217,180,120,0.9)' }}>ロビー — 参加者を待っています</h2>
-            <div className="rounded p-4 space-y-3" style={{ background: 'rgba(0,0,0,0.35)', border: '1px solid rgba(120,53,15,0.4)' }}>
+          <div className="rounded space-y-4 p-5" style={{ background: '#fffaf0', border: '1px solid rgba(198, 112, 47, 0.35)' }}>
+            <h2 className="font-bold" style={{ color: '#5c4733' }}>ロビー — 参加者を待っています</h2>
+            <div className="rounded p-4 space-y-3" style={{ background: '#fffaf0', border: '2.5px solid #4a3524', boxShadow: '3px 3px 0 #4a3524' }}>
               <div>
-                <p className="text-xs mb-1" style={{ color: 'rgba(180,83,9,0.6)' }}>ルームコード</p>
-                <p className="text-4xl font-mono font-bold tracking-widest" style={{ color: '#fbbf24' }}>{roomId}</p>
+                <p className="text-xs mb-1" style={{ color: '#5c4733' }}>ルームコード</p>
+                <p className="text-4xl font-mono font-bold tracking-widest" style={{ color: '#5c4733' }}>{roomId}</p>
               </div>
               <button
                 onClick={() => navigator.clipboard.writeText(roomId)}
                 className="w-full text-sm py-2 rounded transition-colors"
-                style={{ background: 'rgba(0,0,0,0.3)', border: '1px solid rgba(180,83,9,0.35)', color: 'rgba(217,180,120,0.8)' }}
+                style={{ background: '#fffaf0', border: '1px solid rgba(198, 112, 47, 0.35)', color: '#5c4733' }}
               >
                 コードをコピー
               </button>
@@ -469,29 +469,29 @@ export default function GameBoard({ roomId, playerId, initialState, isOnline }: 
                 <button
                   onClick={() => navigator.clipboard.writeText(joinUrl)}
                   className="w-full text-sm py-2 rounded transition-colors"
-                  style={{ background: 'rgba(0,0,0,0.3)', border: '1px solid rgba(180,83,9,0.35)', color: 'rgba(217,180,120,0.8)' }}
+                  style={{ background: '#fffaf0', border: '1px solid rgba(198, 112, 47, 0.35)', color: '#5c4733' }}
                 >
                   参加URLをコピー
                 </button>
               )}
-              <p className="text-xs" style={{ color: 'rgba(120,53,15,0.7)' }}>友達はホームの「ルームに参加」からコードを入力</p>
+              <p className="text-xs" style={{ color: '#5c4733' }}>友達はホームの「ルームに参加」からコードを入力</p>
             </div>
             <div className="space-y-2 text-left">
-              <p className="text-xs" style={{ color: 'rgba(180,83,9,0.6)' }}>参加者 ({state.players.filter(p => !p.isCPU).length}人 / {state.players.length}枠)</p>
+              <p className="text-xs" style={{ color: '#5c4733' }}>参加者 ({state.players.filter(p => !p.isCPU).length}人 / {state.players.length}枠)</p>
               {state.players.map(p => (
-                <div key={p.id} className="flex items-center gap-2 rounded px-3 py-2" style={{ background: 'rgba(0,0,0,0.25)', border: '1px solid rgba(180,83,9,0.25)' }}>
-                  <span style={{ color: 'rgba(74,222,128,0.7)' }}>◆</span>
-                  <span className="text-sm" style={{ color: 'rgba(255,255,255,0.85)' }}>{p.name}</span>
-                  {p.id === state.hostId && <span className="text-xs px-1.5 py-0.5 rounded" style={{ background: 'rgba(180,83,9,0.5)', border: '1px solid rgba(245,158,11,0.4)', color: '#fbbf24' }}>ホスト</span>}
-                  {p.isCPU && <span className="text-xs px-1.5 py-0.5 rounded" style={{ background: 'rgba(0,0,0,0.4)', border: '1px solid rgba(120,53,15,0.4)', color: 'rgba(180,83,9,0.7)' }}>CPU</span>}
+                <div key={p.id} className="flex items-center gap-2 rounded px-3 py-2" style={{ background: '#fffaf0', border: '1px solid rgba(198, 112, 47, 0.25)' }}>
+                  <span style={{ color: '#5c4733' }}>◆</span>
+                  <span className="text-sm" style={{ color: '#5c4733' }}>{p.name}</span>
+                  {p.id === state.hostId && <span className="text-xs px-1.5 py-0.5 rounded" style={{ background: 'rgba(198, 112, 47, 0.5)', border: '1px solid rgba(198, 142, 47, 0.4)', color: '#5c4733' }}>ホスト</span>}
+                  {p.isCPU && <span className="text-xs px-1.5 py-0.5 rounded" style={{ background: '#fffaf0', border: '2.5px solid #4a3524', boxShadow: '3px 3px 0 #4a3524', color: '#5c4733' }}>CPU</span>}
                 </div>
               ))}
             </div>
-            {error && <p className="text-xs rounded p-2" style={{ color: '#fca5a5', background: 'rgba(127,29,29,0.3)', border: '1px solid rgba(239,68,68,0.3)' }}>{error}</p>}
+            {error && <p className="text-xs rounded p-2" style={{ color: '#c62f2f', background: 'rgba(198, 47, 47, 0.3)', border: '1px solid rgba(198, 47, 47, 0.3)' }}>{error}</p>}
             {isHost && (
               <div className="space-y-3">
                 <div>
-                  <label className="text-xs block mb-2" style={{ color: 'rgba(217,180,120,0.55)' }}>CPUを追加（空きを自動補充）</label>
+                  <label className="text-xs block mb-2" style={{ color: '#5c4733' }}>CPUを追加（空きを自動補充）</label>
                   <div className="flex gap-2">
                     {cpuOptions.map(n => (
                       <button
@@ -499,27 +499,27 @@ export default function GameBoard({ roomId, playerId, initialState, isOnline }: 
                         onClick={() => setLobbyCpuCount(n)}
                         className="flex-1 py-2 rounded text-sm font-bold transition-colors"
                         style={lobbyCpuCount === n
-                          ? { background: 'rgba(180,83,9,0.75)', border: '1px solid rgba(251,191,36,0.4)', color: '#fff' }
-                          : { background: 'rgba(0,0,0,0.3)', border: '1px solid rgba(180,83,9,0.3)', color: 'rgba(217,180,120,0.65)' }}
+                          ? { background: 'rgba(198, 112, 47, 0.75)', border: '1px solid rgba(198, 156, 47, 0.4)', color: '#4a3524' }
+                          : { background: '#fffaf0', border: '1px solid rgba(198, 112, 47, 0.3)', color: '#5c4733' }}
                       >
                         {n === 0 ? 'なし' : `+${n}`}
                       </button>
                     ))}
                   </div>
                   {lobbyCpuCount > 0 && (
-                    <p className="text-xs mt-1" style={{ color: 'rgba(120,53,15,0.7)' }}>合計 {humanCount + lobbyCpuCount}人でスタート</p>
+                    <p className="text-xs mt-1" style={{ color: '#5c4733' }}>合計 {humanCount + lobbyCpuCount}人でスタート</p>
                   )}
                 </div>
                 <button
                   onClick={() => sendAction({ type: 'start_game', playerId, cpuCount: lobbyCpuCount })}
                   className="w-full font-bold py-3 rounded transition-colors"
-                  style={{ background: 'rgba(180,83,9,0.75)', border: '1px solid rgba(251,191,36,0.4)', color: '#fff' }}
+                  style={{ background: 'rgba(198, 112, 47, 0.75)', border: '1px solid rgba(198, 156, 47, 0.4)', color: '#4a3524' }}
                 >
                   ゲーム開始
                 </button>
               </div>
             )}
-            {!isHost && <p className="text-sm" style={{ color: 'rgba(180,83,9,0.55)' }}>ホストがゲームを開始するのを待っています...</p>}
+            {!isHost && <p className="text-sm" style={{ color: '#5c4733' }}>ホストがゲームを開始するのを待っています...</p>}
           </div>
         </div>
       </div>
@@ -533,26 +533,26 @@ export default function GameBoard({ roomId, playerId, initialState, isOnline }: 
     const winner = state.players.find(p => p.id === state.winner);
     const iWon = state.winner === playerId;
     return (
-      <div className="min-h-screen flex items-center justify-center relative overflow-hidden" style={{ background: '#080503' }}>
-        <div className="absolute inset-0 pointer-events-none" style={{ background: 'radial-gradient(ellipse 80% 55% at 50% 0%, rgba(180,83,9,0.35) 0%, transparent 65%)' }} />
+      <div className="min-h-screen flex items-center justify-center relative overflow-hidden" style={{ backgroundColor: '#fff3d6', backgroundImage: 'radial-gradient(#f1ddae 2.5px, transparent 2.6px)', backgroundSize: '18px 18px' }}>
+        <div className="absolute inset-0 pointer-events-none" style={{ background: 'radial-gradient(ellipse 80% 55% at 50% 0%, rgba(198, 112, 47, 0.35) 0%, transparent 65%)' }} />
         <div className="relative z-10 text-center px-6 max-w-sm w-full">
           <div
             className="text-5xl mb-3 font-black tracking-widest"
-            style={{ color: iWon ? '#fbbf24' : '#ef4444', textShadow: iWon ? '0 0 30px rgba(217,119,6,0.7)' : '0 0 30px rgba(239,68,68,0.5)' }}
+            style={{ color: iWon ? '#c69c2f' : '#c62f2f', textShadow: iWon ? '0 0 30px rgba(198, 128, 47, 0.7)' : '0 0 30px rgba(198, 47, 47, 0.5)' }}
           >
             {iWon ? '勝利' : '敗北'}
           </div>
-          <p className="text-base mb-6" style={{ color: 'rgba(217,180,120,0.75)' }}>{winner?.name} の勝利！</p>
-          <div className="mb-6 rounded p-4 text-left" style={{ background: 'rgba(0,0,0,0.35)', border: '1px solid rgba(180,83,9,0.3)' }}>
-            <h2 className="text-xs font-bold uppercase tracking-widest mb-3" style={{ color: 'rgba(180,83,9,0.7)' }}>ゲームログ</h2>
+          <p className="text-base mb-6" style={{ color: '#5c4733' }}>{winner?.name} の勝利！</p>
+          <div className="mb-6 rounded p-4 text-left" style={{ background: '#fffaf0', border: '1px solid rgba(198, 112, 47, 0.3)' }}>
+            <h2 className="text-xs font-bold uppercase tracking-widest mb-3" style={{ color: '#5c4733' }}>ゲームログ</h2>
             <div className="max-h-48 overflow-y-auto space-y-0.5">
-              {state.log.map((l, i) => <div key={i} className="text-xs" style={{ color: 'rgba(217,180,120,0.55)' }}>{l}</div>)}
+              {state.log.map((l, i) => <div key={i} className="text-xs" style={{ color: '#5c4733' }}>{l}</div>)}
             </div>
           </div>
           <a
             href="/"
             className="block w-full font-bold py-3 rounded text-center"
-            style={{ background: 'rgba(180,83,9,0.7)', border: '1px solid rgba(251,191,36,0.35)', color: '#fff' }}
+            style={{ background: 'rgba(198, 112, 47, 0.7)', border: '1px solid rgba(198, 156, 47, 0.35)', color: '#4a3524' }}
           >
             ホームへ戻る
           </a>
@@ -562,29 +562,29 @@ export default function GameBoard({ roomId, playerId, initialState, isOnline }: 
   }
 
   return (
-    <div className="min-h-screen text-white relative" style={{ background: '#080503' }}>
+    <div className="min-h-screen text-[#5c4733] relative" style={{ backgroundColor: '#fff3d6', backgroundImage: 'radial-gradient(#f1ddae 2.5px, transparent 2.6px)', backgroundSize: '18px 18px' }}>
       {/* Atmospheric top glow */}
-      <div className="fixed inset-0 pointer-events-none z-0" style={{ background: 'radial-gradient(ellipse 100% 35% at 50% 0%, rgba(180,83,9,0.22) 0%, transparent 60%)' }} />
+      <div className="fixed inset-0 pointer-events-none z-0" style={{ background: 'radial-gradient(ellipse 100% 35% at 50% 0%, rgba(198, 112, 47, 0.22) 0%, transparent 60%)' }} />
 
       {/* Summary Modal */}
       {showSummary && (
         <div
           className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4"
-          style={{ background: 'rgba(0,0,0,0.75)' }}
+          style={{ background: 'rgba(255, 243, 214, 0.75)' }}
           onClick={() => setShowSummary(false)}
         >
           <div
             className="rounded-t-2xl sm:rounded-2xl w-full sm:max-w-lg max-h-[90vh] flex flex-col"
-            style={{ background: '#0d0a07', border: '1px solid rgba(180,83,9,0.4)' }}
+            style={{ background: '#f8eccf', border: '1px solid rgba(198, 112, 47, 0.4)' }}
             onClick={e => e.stopPropagation()}
           >
             {/* Header — outside scroll area so always visible */}
-            <div className="shrink-0 px-4 py-3 flex items-center justify-between" style={{ borderBottom: '1px solid rgba(180,83,9,0.3)' }}>
-              <h2 className="font-bold text-base tracking-wide" style={{ color: '#fbbf24' }}>ルール早見表</h2>
+            <div className="shrink-0 px-4 py-3 flex items-center justify-between" style={{ borderBottom: '1px solid rgba(198, 112, 47, 0.3)' }}>
+              <h2 className="font-bold text-base tracking-wide" style={{ color: '#5c4733' }}>ルール早見表</h2>
               <button
                 onClick={() => setShowSummary(false)}
                 className="text-sm font-semibold px-3 py-1.5 rounded-full transition-colors"
-                style={{ background: 'rgba(0,0,0,0.4)', border: '1px solid rgba(180,83,9,0.35)', color: 'rgba(217,180,120,0.8)' }}
+                style={{ background: '#fffaf0', border: '1px solid rgba(198, 112, 47, 0.35)', color: '#5c4733' }}
               >
                 × 閉じる
               </button>
@@ -594,22 +594,22 @@ export default function GameBoard({ roomId, playerId, initialState, isOnline }: 
 
               {/* General Actions */}
               <section>
-                <h3 className="text-xs font-bold uppercase tracking-widest mb-2" style={{ color: 'rgba(180,83,9,0.6)' }}>一般アクション（常に使用可）</h3>
+                <h3 className="text-xs font-bold uppercase tracking-widest mb-2" style={{ color: '#5c4733' }}>一般アクション（常に使用可）</h3>
                 <div className="space-y-1">
                   {[
                     { name: '収入', cost: '', effect: '財務省から 1コイン取る', block: '×', challenge: '×' },
                     { name: '外国援助', cost: '', effect: '財務省から 2コイン取る', block: '将軍', challenge: '×' },
                     { name: 'クーデター', cost: '7◆', effect: '対象の影響力1つを強制除去（必ず成功）', block: '×', challenge: '×' },
                   ].map(a => (
-                    <div key={a.name} className="rounded px-3 py-2 flex gap-3 items-start" style={{ background: 'rgba(0,0,0,0.3)', border: '1px solid rgba(120,53,15,0.3)' }}>
+                    <div key={a.name} className="rounded px-3 py-2 flex gap-3 items-start" style={{ background: '#fffaf0', border: '2.5px solid #4a3524', boxShadow: '3px 3px 0 #4a3524' }}>
                       <div className="min-w-[80px]">
-                        <span className="font-semibold text-sm" style={{ color: 'rgba(255,255,255,0.85)' }}>{a.name}</span>
-                        {a.cost && <span className="text-xs ml-1" style={{ color: '#fbbf24' }}>{a.cost}</span>}
+                        <span className="font-semibold text-sm" style={{ color: '#5c4733' }}>{a.name}</span>
+                        {a.cost && <span className="text-xs ml-1" style={{ color: '#5c4733' }}>{a.cost}</span>}
                       </div>
-                      <div className="flex-1 text-xs" style={{ color: 'rgba(217,180,120,0.65)' }}>{a.effect}</div>
+                      <div className="flex-1 text-xs" style={{ color: '#5c4733' }}>{a.effect}</div>
                       <div className="text-right text-xs space-y-0.5 shrink-0">
-                        <div style={{ color: a.block === '×' ? 'rgba(75,85,99,0.7)' : '#93c5fd' }}>B: {a.block}</div>
-                        <div style={{ color: a.challenge === '×' ? 'rgba(75,85,99,0.7)' : '#fca5a5' }}>⚔ {a.challenge}</div>
+                        <div style={{ color: a.block === '×' ? 'rgba(193, 178, 153, 0.7)' : '#2f76c6' }}>B: {a.block}</div>
+                        <div style={{ color: a.challenge === '×' ? 'rgba(193, 178, 153, 0.7)' : '#c62f2f' }}>⚔ {a.challenge}</div>
                       </div>
                     </div>
                   ))}
@@ -618,23 +618,23 @@ export default function GameBoard({ roomId, playerId, initialState, isOnline }: 
 
               {/* Character Actions */}
               <section>
-                <h3 className="text-xs font-bold uppercase tracking-widest mb-2" style={{ color: 'rgba(180,83,9,0.6)' }}>キャラクターアクション（チャレンジされる可能性あり）</h3>
+                <h3 className="text-xs font-bold uppercase tracking-widest mb-2" style={{ color: '#5c4733' }}>キャラクターアクション（チャレンジされる可能性あり）</h3>
                 <div className="space-y-1">
                   {[
-                    { char: '将軍', bg: 'rgba(88,28,135,0.4)', border: 'rgba(147,51,234,0.4)', symbol: '★', action: '徴収', cost: '', effect: '財務省から 3コイン取る', block: '—' },
-                    { char: '刺客', bg: 'rgba(30,27,30,0.5)', border: 'rgba(113,113,122,0.4)', symbol: '☠', action: '暗殺', cost: '3◆', effect: '対象の影響力1つを除去', block: '女王（対象のみ）' },
-                    { char: '海賊', bg: 'rgba(30,58,138,0.4)', border: 'rgba(59,130,246,0.4)', symbol: '⚓', action: '強奪', cost: '', effect: '対象から 2コイン盗む（1枚以下なら全部）', block: '忍者 / 海賊（対象のみ）' },
-                    { char: '忍者', bg: 'rgba(120,53,15,0.35)', border: 'rgba(245,158,11,0.45)', symbol: '✦', action: '探索', cost: '', effect: '山札から2枚引いて、手札と好きに交換し余った2枚を戻す', block: '—' },
+                    { char: '将軍', bg: 'rgba(132, 47, 198, 0.4)', border: 'rgba(126, 47, 198, 0.4)', symbol: '★', action: '徴収', cost: '', effect: '財務省から 3コイン取る', block: '—' },
+                    { char: '刺客', bg: 'rgba(235, 222, 194, 0.5)', border: 'rgba(172, 155, 132, 0.4)', symbol: '☠', action: '暗殺', cost: '3◆', effect: '対象の影響力1つを除去', block: '女王（対象のみ）' },
+                    { char: '海賊', bg: 'rgba(47, 86, 198, 0.4)', border: 'rgba(47, 104, 198, 0.4)', symbol: '⚓', action: '強奪', cost: '', effect: '対象から 2コイン盗む（1枚以下なら全部）', block: '忍者 / 海賊（対象のみ）' },
+                    { char: '忍者', bg: 'rgba(198, 101, 47, 0.35)', border: 'rgba(198, 142, 47, 0.45)', symbol: '✦', action: '探索', cost: '', effect: '山札から2枚引いて、手札と好きに交換し余った2枚を戻す', block: '—' },
                   ].map(a => (
                     <div key={a.char} className="rounded px-3 py-2" style={{ background: a.bg, border: `1px solid ${a.border}` }}>
                       <div className="flex items-center gap-2 mb-1">
                         <span className="text-base">{a.symbol}</span>
-                        <span className="font-bold text-sm text-white">{a.char}</span>
-                        <span className="font-semibold text-xs" style={{ color: 'rgba(217,180,120,0.75)' }}>→ {a.action}</span>
-                        {a.cost && <span className="text-xs" style={{ color: '#fbbf24' }}>{a.cost}</span>}
+                        <span className="font-bold text-sm text-[#5c4733]">{a.char}</span>
+                        <span className="font-semibold text-xs" style={{ color: '#5c4733' }}>→ {a.action}</span>
+                        {a.cost && <span className="text-xs" style={{ color: '#5c4733' }}>{a.cost}</span>}
                       </div>
-                      <p className="text-xs ml-6" style={{ color: 'rgba(217,180,120,0.65)' }}>{a.effect}</p>
-                      {a.block !== '—' && <p className="text-xs ml-6 mt-0.5" style={{ color: '#93c5fd' }}>ブロック: {a.block}</p>}
+                      <p className="text-xs ml-6" style={{ color: '#5c4733' }}>{a.effect}</p>
+                      {a.block !== '—' && <p className="text-xs ml-6 mt-0.5" style={{ color: '#5c4733' }}>ブロック: {a.block}</p>}
                     </div>
                   ))}
                 </div>
@@ -642,19 +642,19 @@ export default function GameBoard({ roomId, playerId, initialState, isOnline }: 
 
               {/* Counteractions */}
               <section>
-                <h3 className="text-xs font-bold uppercase tracking-widest mb-2" style={{ color: 'rgba(180,83,9,0.6)' }}>ブロック（カウンターアクション）</h3>
-                <div className="rounded overflow-hidden" style={{ border: '1px solid rgba(120,53,15,0.35)' }}>
+                <h3 className="text-xs font-bold uppercase tracking-widest mb-2" style={{ color: '#5c4733' }}>ブロック（カウンターアクション）</h3>
+                <div className="rounded overflow-hidden" style={{ border: '2.5px solid #4a3524', boxShadow: '3px 3px 0 #4a3524' }}>
                   {[
-                    { blocker: '将軍 ★', blocks: '外国援助', who: '誰でも', color: '#c084fc' },
-                    { blocker: '女王 ♛', blocks: '暗殺', who: '対象プレイヤーのみ', color: '#f87171' },
-                    { blocker: '忍者 ✦', blocks: '強奪', who: '対象プレイヤーのみ', color: '#fbbf24' },
-                    { blocker: '海賊 ⚓', blocks: '強奪', who: '対象プレイヤーのみ', color: '#60a5fa' },
+                    { blocker: '将軍 ★', blocks: '外国援助', who: '誰でも', color: '#7a2fc6' },
+                    { blocker: '女王 ♛', blocks: '暗殺', who: '対象プレイヤーのみ', color: '#c62f2f' },
+                    { blocker: '忍者 ✦', blocks: '強奪', who: '対象プレイヤーのみ', color: '#5c4733' },
+                    { blocker: '海賊 ⚓', blocks: '強奪', who: '対象プレイヤーのみ', color: '#5c4733' },
                   ].map((b, i) => (
-                    <div key={b.blocker + b.blocks} className="px-3 py-2 flex items-center gap-2" style={{ background: 'rgba(0,0,0,0.25)', borderTop: i > 0 ? '1px solid rgba(120,53,15,0.2)' : undefined }}>
+                    <div key={b.blocker + b.blocks} className="px-3 py-2 flex items-center gap-2" style={{ background: '#fffaf0', borderTop: i > 0 ? '1px solid rgba(198, 101, 47, 0.2)' : undefined }}>
                       <span className="font-semibold min-w-[120px] text-xs" style={{ color: b.color }}>{b.blocker}</span>
-                      <span className="text-xs" style={{ color: 'rgba(120,53,15,0.7)' }}>が</span>
-                      <span className="font-semibold text-xs" style={{ color: 'rgba(255,255,255,0.8)' }}>{b.blocks}</span>
-                      <span className="text-xs ml-auto" style={{ color: 'rgba(120,53,15,0.65)' }}>{b.who}</span>
+                      <span className="text-xs" style={{ color: '#5c4733' }}>が</span>
+                      <span className="font-semibold text-xs" style={{ color: '#5c4733' }}>{b.blocks}</span>
+                      <span className="text-xs ml-auto" style={{ color: '#5c4733' }}>{b.who}</span>
                     </div>
                   ))}
                 </div>
@@ -662,29 +662,29 @@ export default function GameBoard({ roomId, playerId, initialState, isOnline }: 
 
               {/* Challenge rules */}
               <section>
-                <h3 className="text-xs font-bold uppercase tracking-widest mb-2" style={{ color: 'rgba(180,83,9,0.6)' }}>チャレンジのルール</h3>
-                <div className="rounded p-3 space-y-2 text-xs" style={{ background: 'rgba(0,0,0,0.3)', border: '1px solid rgba(120,53,15,0.3)', color: 'rgba(217,180,120,0.65)' }}>
-                  <div className="flex gap-2"><span className="shrink-0" style={{ color: '#4ade80' }}>✓ 成功</span><span>チャレンジされた側がカードを見せた場合 → チャレンジした側が影響力を1つ失う。見せたカードはデッキに戻し新しいカードを引く</span></div>
-                  <div className="flex gap-2"><span className="shrink-0" style={{ color: '#f87171' }}>✗ 失敗</span><span>カードを持っていなかった場合 → チャレンジされた側が影響力を1つ失い、アクション失敗（有料アクションはコイン返還）</span></div>
-                  <div className="flex gap-2 pt-1" style={{ borderTop: '1px solid rgba(120,53,15,0.3)' }}><span className="shrink-0" style={{ color: '#fbbf24' }}>⚠ 注意</span><span>暗殺にチャレンジして負けた場合、チャレンジ失敗の1つ＋暗殺の1つで計2影響力を失う可能性あり</span></div>
+                <h3 className="text-xs font-bold uppercase tracking-widest mb-2" style={{ color: '#5c4733' }}>チャレンジのルール</h3>
+                <div className="rounded p-3 space-y-2 text-xs" style={{ background: '#fffaf0', border: '2.5px solid #4a3524', boxShadow: '3px 3px 0 #4a3524', color: '#5c4733' }}>
+                  <div className="flex gap-2"><span className="shrink-0" style={{ color: '#5c4733' }}>✓ 成功</span><span>チャレンジされた側がカードを見せた場合 → チャレンジした側が影響力を1つ失う。見せたカードはデッキに戻し新しいカードを引く</span></div>
+                  <div className="flex gap-2"><span className="shrink-0" style={{ color: '#c62f2f' }}>✗ 失敗</span><span>カードを持っていなかった場合 → チャレンジされた側が影響力を1つ失い、アクション失敗（有料アクションはコイン返還）</span></div>
+                  <div className="flex gap-2 pt-1" style={{ borderTop: '1px solid rgba(198, 101, 47, 0.3)' }}><span className="shrink-0" style={{ color: '#5c4733' }}>⚠ 注意</span><span>暗殺にチャレンジして負けた場合、チャレンジ失敗の1つ＋暗殺の1つで計2影響力を失う可能性あり</span></div>
                 </div>
               </section>
 
               {/* Influence */}
               <section>
-                <h3 className="text-xs font-bold uppercase tracking-widest mb-2" style={{ color: 'rgba(180,83,9,0.6)' }}>影響力・勝利条件</h3>
-                <div className="rounded p-3 space-y-1 text-xs" style={{ background: 'rgba(0,0,0,0.3)', border: '1px solid rgba(120,53,15,0.3)', color: 'rgba(217,180,120,0.65)' }}>
+                <h3 className="text-xs font-bold uppercase tracking-widest mb-2" style={{ color: '#5c4733' }}>影響力・勝利条件</h3>
+                <div className="rounded p-3 space-y-1 text-xs" style={{ background: '#fffaf0', border: '2.5px solid #4a3524', boxShadow: '3px 3px 0 #4a3524', color: '#5c4733' }}>
                   <p>各プレイヤーは2枚の伏せカード（影響力）を持つ</p>
                   <p>影響力を失うたびにカードを1枚公開する</p>
                   <p>2枚とも公開されたプレイヤーは脱落</p>
-                  <p className="font-semibold" style={{ color: '#fbbf24' }}>最後に残った1人が勝利</p>
+                  <p className="font-semibold" style={{ color: '#5c4733' }}>最後に残った1人が勝利</p>
                 </div>
               </section>
 
               <button
                 onClick={() => setShowSummary(false)}
                 className="w-full mt-2 font-semibold py-4 rounded text-base"
-                style={{ background: 'rgba(0,0,0,0.3)', border: '1px solid rgba(180,83,9,0.35)', color: 'rgba(217,180,120,0.8)' }}
+                style={{ background: '#fffaf0', border: '1px solid rgba(198, 112, 47, 0.35)', color: '#5c4733' }}
               >
                 閉じる
               </button>
@@ -699,7 +699,7 @@ export default function GameBoard({ roomId, playerId, initialState, isOnline }: 
         <div className="fixed top-0 left-0 right-0 z-40 flex justify-center pointer-events-none">
           <div
             className="mt-2 mx-4 text-sm font-medium px-4 py-2 rounded shadow-lg max-w-sm w-full text-center"
-            style={{ background: 'rgba(8,5,3,0.95)', border: '1px solid rgba(180,83,9,0.55)', color: 'rgba(253,230,138,0.9)' }}
+            style={{ background: 'rgba(251, 239, 210, 0.95)', border: '1px solid rgba(198, 112, 47, 0.55)', color: '#5c4733' }}
           >
             {ticker}
           </div>
@@ -713,14 +713,14 @@ export default function GameBoard({ roomId, playerId, initialState, isOnline }: 
             className="w-full max-w-sm rounded px-5 py-5 shadow-2xl text-center"
             style={
               eventOverlay.kind === 'success'
-                ? { background: 'rgba(6,78,59,0.95)', border: '2px solid rgba(52,211,153,0.7)', color: '#d1fae5' }
+                ? { background: 'rgba(225, 212, 185, 0.95)', border: '2px solid rgba(47, 198, 143, 0.7)', color: '#5c4836' }
                 : eventOverlay.kind === 'fail'
-                ? { background: 'rgba(69,10,10,0.95)', border: '2px solid rgba(239,68,68,0.7)', color: '#fee2e2' }
+                ? { background: 'rgba(227, 214, 186, 0.95)', border: '2px solid rgba(198, 47, 47, 0.7)', color: '#55402e' }
                 : eventOverlay.kind === 'elim'
-                ? { background: 'rgba(20,10,5,0.97)', border: '2px solid rgba(185,28,28,0.7)', color: '#fecaca' }
+                ? { background: 'rgba(246, 234, 205, 0.97)', border: '2px solid rgba(198, 47, 47, 0.7)', color: '#5d4937' }
                 : eventOverlay.kind === 'victory'
-                ? { background: 'rgba(66,32,6,0.97)', border: '2px solid rgba(251,191,36,0.8)', color: '#fef3c7' }
-                : { background: 'rgba(8,5,3,0.95)', border: '2px solid rgba(180,83,9,0.7)', color: '#fde68a' }
+                ? { background: 'rgba(229, 216, 189, 0.97)', border: '2px solid rgba(198, 156, 47, 0.8)', color: '#5e4a38' }
+                : { background: 'rgba(251, 239, 210, 0.95)', border: '2px solid rgba(198, 112, 47, 0.7)', color: '#5c4733' }
             }
           >
             <p className="text-lg font-bold leading-snug">{eventOverlay.text}</p>
@@ -733,7 +733,7 @@ export default function GameBoard({ roomId, playerId, initialState, isOnline }: 
         <div className="fixed bottom-0 left-0 right-0 z-[60] flex justify-center pb-10 pt-3 bg-gradient-to-t from-black/60 to-transparent pointer-events-none">
           <button
             className="pointer-events-auto text-base font-semibold px-8 py-3 rounded shadow-2xl"
-            style={{ background: 'rgba(0,0,0,0.7)', border: '1px solid rgba(180,83,9,0.5)', color: 'rgba(217,180,120,0.85)' }}
+            style={{ background: 'rgba(255, 243, 214, 0.7)', border: '1px solid rgba(198, 112, 47, 0.5)', color: '#5c4733' }}
             onClick={() => {
               // Cancel the current event's timer immediately
               if (tickerTimerRef.current) clearTimeout(tickerTimerRef.current);
@@ -766,19 +766,19 @@ export default function GameBoard({ roomId, playerId, initialState, isOnline }: 
       )}
 
       {/* Header */}
-      <div className="relative z-10 p-3 flex items-center justify-between" style={{ background: 'rgba(0,0,0,0.5)', borderBottom: '1px solid rgba(180,83,9,0.25)' }}>
+      <div className="relative z-10 p-3 flex items-center justify-between" style={{ background: 'rgba(255, 243, 214, 0.5)', borderBottom: '1px solid rgba(198, 112, 47, 0.25)' }}>
         <div className="flex items-center gap-2">
-          <a href="/" className="text-xs transition-colors" style={{ color: 'rgba(180,83,9,0.6)' }}>← ホーム</a>
-          <h1 className="font-black tracking-[0.2em]" style={{ color: '#f59e0b', fontSize: '1.1rem', textShadow: '0 0 16px rgba(217,119,6,0.5)' }}>謀略</h1>
+          <a href="/" className="text-xs transition-colors" style={{ color: '#5c4733' }}>← ホーム</a>
+          <h1 className="font-black tracking-[0.2em]" style={{ color: '#5c4733', fontSize: '1.1rem', textShadow: '0 0 16px rgba(198, 128, 47, 0.5)' }}>謀略</h1>
         </div>
         <button
           onClick={() => setShowSummary(true)}
           className="text-xs px-2.5 py-1 rounded transition-colors"
-          style={{ border: '1px solid rgba(180,83,9,0.4)', color: 'rgba(217,180,120,0.7)', background: 'rgba(0,0,0,0.3)' }}
+          style={{ border: '1px solid rgba(198, 112, 47, 0.4)', color: '#5c4733', background: '#fffaf0' }}
         >
           ルール
         </button>
-        <span className="text-sm flex items-center gap-2" style={{ color: 'rgba(217,180,120,0.8)' }}>
+        <span className="text-sm flex items-center gap-2" style={{ color: '#5c4733' }}>
           <CoinBadge n={me?.coins ?? 0} /> {me?.name}
         </span>
       </div>
@@ -786,7 +786,7 @@ export default function GameBoard({ roomId, playerId, initialState, isOnline }: 
       <div className="relative z-10 max-w-4xl mx-auto p-4 grid grid-cols-1 md:grid-cols-3 gap-4">
         {/* Player List */}
         <div className="md:col-span-2 space-y-3">
-          <h2 className="text-xs font-bold uppercase tracking-widest" style={{ color: 'rgba(180,83,9,0.6)' }}>プレイヤー</h2>
+          <h2 className="text-xs font-bold uppercase tracking-widest" style={{ color: '#5c4733' }}>プレイヤー</h2>
           {state.players.map(player => {
             const isMe = player.id === playerId;
             const displayPlayer = isMe
@@ -799,40 +799,40 @@ export default function GameBoard({ roomId, playerId, initialState, isOnline }: 
                 key={player.id}
                 className={`rounded relative p-3 ${isElim ? 'opacity-35' : ''}`}
                 style={{
-                  background: isCurrentTurn ? 'rgba(120,53,15,0.18)' : 'rgba(0,0,0,0.28)',
-                  border: isCurrentTurn ? '1px solid rgba(245,158,11,0.55)' : '1px solid rgba(180,83,9,0.25)',
-                  boxShadow: isCurrentTurn ? '0 0 16px rgba(180,83,9,0.12)' : undefined,
+                  background: isCurrentTurn ? 'rgba(198, 101, 47, 0.18)' : 'rgba(0,0,0,0.28)',
+                  border: isCurrentTurn ? '1px solid rgba(198, 142, 47, 0.55)' : '1px solid rgba(198, 112, 47, 0.25)',
+                  boxShadow: isCurrentTurn ? '0 0 16px rgba(198, 112, 47, 0.12)' : undefined,
                 }}
               >
                 {/* Corner accents for active turn */}
                 {isCurrentTurn && !isElim && (
                   <>
-                    <span className="absolute top-[-1px] left-[-1px] w-3 h-3 border-t-2 border-l-2 border-amber-400/60 pointer-events-none" />
-                    <span className="absolute top-[-1px] right-[-1px] w-3 h-3 border-t-2 border-r-2 border-amber-400/60 pointer-events-none" />
-                    <span className="absolute bottom-[-1px] left-[-1px] w-3 h-3 border-b-2 border-l-2 border-amber-400/60 pointer-events-none" />
-                    <span className="absolute bottom-[-1px] right-[-1px] w-3 h-3 border-b-2 border-r-2 border-amber-400/60 pointer-events-none" />
+                    <span className="absolute top-[-1px] left-[-1px] w-3 h-3 border-t-2 border-l-2 border-[rgba(198, 148, 47, 0.6)] pointer-events-none" />
+                    <span className="absolute top-[-1px] right-[-1px] w-3 h-3 border-t-2 border-r-2 border-[rgba(198, 148, 47, 0.6)] pointer-events-none" />
+                    <span className="absolute bottom-[-1px] left-[-1px] w-3 h-3 border-b-2 border-l-2 border-[rgba(198, 148, 47, 0.6)] pointer-events-none" />
+                    <span className="absolute bottom-[-1px] right-[-1px] w-3 h-3 border-b-2 border-r-2 border-[rgba(198, 148, 47, 0.6)] pointer-events-none" />
                   </>
                 )}
                 <div className="flex items-center justify-between mb-2">
                   <div className="flex items-center gap-1.5 flex-wrap">
-                    <span className="font-bold text-sm" style={{ color: isCurrentTurn ? '#fde68a' : 'rgba(255,255,255,0.9)' }}>{player.name}</span>
+                    <span className="font-bold text-sm" style={{ color: isCurrentTurn ? '#c6a82f' : '#d8cab0' }}>{player.name}</span>
                     {isMe && (
-                      <span className="text-xs px-1.5 py-0.5 rounded font-semibold" style={{ background: 'rgba(29,78,216,0.55)', border: '1px solid rgba(96,165,250,0.4)', color: '#93c5fd' }}>
+                      <span className="text-xs px-1.5 py-0.5 rounded font-semibold" style={{ background: 'rgba(47, 86, 198, 0.55)', border: '1px solid rgba(47, 115, 198, 0.4)', color: '#5c4733' }}>
                         あなた
                       </span>
                     )}
                     {player.isCPU && (
-                      <span className="text-xs px-1.5 py-0.5 rounded font-semibold" style={{ background: 'rgba(0,0,0,0.4)', border: '1px solid rgba(120,53,15,0.4)', color: 'rgba(180,83,9,0.7)' }}>
+                      <span className="text-xs px-1.5 py-0.5 rounded font-semibold" style={{ background: '#fffaf0', border: '2.5px solid #4a3524', boxShadow: '3px 3px 0 #4a3524', color: '#5c4733' }}>
                         CPU
                       </span>
                     )}
                     {isCurrentTurn && !isElim && (
-                      <span className="text-xs px-1.5 py-0.5 rounded font-semibold" style={{ background: 'rgba(180,83,9,0.5)', border: '1px solid rgba(245,158,11,0.5)', color: '#fbbf24' }}>
+                      <span className="text-xs px-1.5 py-0.5 rounded font-semibold" style={{ background: 'rgba(198, 112, 47, 0.5)', border: '1px solid rgba(198, 142, 47, 0.5)', color: '#5c4733' }}>
                         ターン中
                       </span>
                     )}
                     {isElim && (
-                      <span className="text-xs px-1.5 py-0.5 rounded font-semibold" style={{ background: 'rgba(127,29,29,0.5)', border: '1px solid rgba(239,68,68,0.35)', color: 'rgba(252,165,165,0.8)' }}>
+                      <span className="text-xs px-1.5 py-0.5 rounded font-semibold" style={{ background: 'rgba(198, 47, 47, 0.5)', border: '1px solid rgba(198, 47, 47, 0.35)', color: '#5c4733' }}>
                         脱落
                       </span>
                     )}
@@ -857,8 +857,8 @@ export default function GameBoard({ roomId, playerId, initialState, isOnline }: 
                       onClick={() => setSelectedTarget(player.id)}
                       className="px-2.5 py-1.5 text-xs rounded font-semibold transition-colors"
                       style={selectedTarget === player.id
-                        ? { background: 'rgba(185,28,28,0.7)', border: '1px solid rgba(239,68,68,0.6)', color: '#fca5a5' }
-                        : { background: 'rgba(0,0,0,0.35)', border: '1px solid rgba(239,68,68,0.35)', color: 'rgba(252,165,165,0.7)' }}
+                        ? { background: 'rgba(198, 47, 47, 0.7)', border: '1px solid rgba(198, 47, 47, 0.6)', color: '#c62f2f' }
+                        : { background: '#fffaf0', border: '1px solid rgba(198, 47, 47, 0.35)', color: '#5c4733' }}
                     >
                       {selectedTarget === player.id ? '◆ 選択中' : 'ターゲット'}
                     </button>
@@ -872,24 +872,24 @@ export default function GameBoard({ roomId, playerId, initialState, isOnline }: 
         {/* Right panel */}
         <div className="space-y-3">
           {/* Action Panel */}
-          <div className="rounded p-4" style={{ background: 'rgba(0,0,0,0.3)', border: '1px solid rgba(180,83,9,0.3)' }}>
-            <h2 className="text-xs font-bold uppercase tracking-widest mb-3" style={{ color: 'rgba(180,83,9,0.6)' }}>アクション</h2>
+          <div className="rounded p-4" style={{ background: '#fffaf0', border: '1px solid rgba(198, 112, 47, 0.3)' }}>
+            <h2 className="text-xs font-bold uppercase tracking-widest mb-3" style={{ color: '#5c4733' }}>アクション</h2>
 
             {error && (
-              <div className="text-sm mb-2 px-2 py-1.5 rounded text-xs" style={{ background: 'rgba(127,29,29,0.3)', border: '1px solid rgba(239,68,68,0.3)', color: '#fca5a5' }}>
+              <div className="text-sm mb-2 px-2 py-1.5 rounded text-xs" style={{ background: 'rgba(198, 47, 47, 0.3)', border: '1px solid rgba(198, 47, 47, 0.3)', color: '#c62f2f' }}>
                 {error}
               </div>
             )}
 
             {tickerActive ? (
-              <p className="text-sm text-center py-2" style={{ color: 'rgba(180,83,9,0.5)' }}>◆ 確認中...</p>
+              <p className="text-sm text-center py-2" style={{ color: '#5c4733' }}>◆ 確認中...</p>
             ) : (<></> /* render action panel normally below */)}
             {!tickerActive && (<>
 
             {/* My turn: select action */}
             {isMyTurn && state.phase === 'action_select' && (
               <div className="space-y-1.5">
-                <p className="text-xs font-semibold mb-2" style={{ color: '#fbbf24' }}>あなたのターンです</p>
+                <p className="text-xs font-semibold mb-2" style={{ color: '#5c4733' }}>あなたのターンです</p>
                 {(['income', 'foreign_aid', 'coup', 'tax', 'assassinate', 'steal', 'exchange'] as ActionType[]).map(action => {
                   const canAfford = action === 'coup' ? (me?.coins ?? 0) >= 7
                     : action === 'assassinate' ? (me?.coins ?? 0) >= 3
@@ -904,16 +904,16 @@ export default function GameBoard({ roomId, playerId, initialState, isOnline }: 
                         onClick={() => { setSelectedAction(action); setSelectedTarget(null); }}
                         className="w-full relative text-left px-3 py-2 rounded text-sm transition-colors"
                         style={isSelected
-                          ? { background: 'rgba(180,83,9,0.5)', border: '1px solid rgba(245,158,11,0.6)', color: '#fde68a' }
+                          ? { background: 'rgba(198, 112, 47, 0.5)', border: '1px solid rgba(198, 142, 47, 0.6)', color: '#5c4733' }
                           : canAfford
-                          ? { background: 'rgba(0,0,0,0.3)', border: '1px solid rgba(180,83,9,0.3)', color: 'rgba(217,180,120,0.8)' }
-                          : { background: 'rgba(0,0,0,0.15)', border: '1px solid rgba(75,85,99,0.3)', color: 'rgba(107,114,128,0.6)', cursor: 'not-allowed' }
+                          ? { background: '#fffaf0', border: '1px solid rgba(198, 112, 47, 0.3)', color: '#5c4733' }
+                          : { background: 'rgba(0,0,0,0.15)', border: '1px solid rgba(193, 178, 153, 0.3)', color: '#5c4733', cursor: 'not-allowed' }
                         }
                       >
                         {ACTION_LABELS[action]}
                       </button>
                       {isSelected && (
-                        <p className="text-xs px-2 py-1" style={{ color: 'rgba(180,83,9,0.65)' }}>{ACTION_DESC[action]}</p>
+                        <p className="text-xs px-2 py-1" style={{ color: '#5c4733' }}>{ACTION_DESC[action]}</p>
                       )}
                     </div>
                   );
@@ -922,7 +922,7 @@ export default function GameBoard({ roomId, playerId, initialState, isOnline }: 
                   <button
                     onClick={handleDeclareAction}
                     className="w-full mt-1 font-bold py-2.5 rounded text-sm transition-colors"
-                    style={{ background: 'rgba(180,83,9,0.75)', border: '1px solid rgba(251,191,36,0.4)', color: '#fff' }}
+                    style={{ background: 'rgba(198, 112, 47, 0.75)', border: '1px solid rgba(198, 156, 47, 0.4)', color: '#4a3524' }}
                   >
                     実行する ◆
                   </button>
@@ -932,21 +932,21 @@ export default function GameBoard({ roomId, playerId, initialState, isOnline }: 
 
             {/* Not my turn: waiting */}
             {!isMyTurn && state.phase === 'action_select' && (
-              <p className="text-sm" style={{ color: 'rgba(180,83,9,0.55)' }}>{currentPlayer?.name} のターン...</p>
+              <p className="text-sm" style={{ color: '#5c4733' }}>{currentPlayer?.name} のターン...</p>
             )}
 
             {/* Reaction panel */}
             {isWaitingMyReaction && pa && (
               <div className="space-y-2">
-                <div className="rounded p-3" style={{ background: 'rgba(120,53,15,0.25)', border: '1px solid rgba(245,158,11,0.4)' }}>
-                  <p className="text-xs font-bold mb-1" style={{ color: '#fbbf24' }}>
+                <div className="rounded p-3" style={{ background: 'rgba(198, 101, 47, 0.25)', border: '1px solid rgba(198, 142, 47, 0.4)' }}>
+                  <p className="text-xs font-bold mb-1" style={{ color: '#5c4733' }}>
                     ◆ {state.players.find(p => p.id === pa.actorId)?.name} が宣言：
                   </p>
-                  <p className="text-sm font-semibold" style={{ color: 'rgba(255,255,255,0.9)' }}>
+                  <p className="text-sm font-semibold" style={{ color: '#5c4733' }}>
                     {ACTION_LABELS[pa.type]}
-                    {pa.targetId === playerId && <span className="ml-1" style={{ color: '#fca5a5' }}>（あなたが対象！）</span>}
+                    {pa.targetId === playerId && <span className="ml-1" style={{ color: '#c62f2f' }}>（あなたが対象！）</span>}
                     {pa.targetId && pa.targetId !== playerId && (
-                      <span className="ml-1 text-xs" style={{ color: 'rgba(217,180,120,0.7)' }}>
+                      <span className="ml-1 text-xs" style={{ color: '#5c4733' }}>
                         → {state.players.find(p => p.id === pa.targetId)?.name}
                       </span>
                     )}
@@ -955,7 +955,7 @@ export default function GameBoard({ roomId, playerId, initialState, isOnline }: 
                 <button
                   onClick={() => handleReact('allow')}
                   className="w-full py-3 rounded text-sm font-semibold"
-                  style={{ background: 'rgba(21,128,61,0.55)', border: '1px solid rgba(74,222,128,0.35)', color: '#86efac' }}
+                  style={{ background: 'rgba(47, 198, 103, 0.55)', border: '1px solid rgba(47, 198, 102, 0.35)', color: '#5c4733' }}
                 >
                   許可する
                 </button>
@@ -963,7 +963,7 @@ export default function GameBoard({ roomId, playerId, initialState, isOnline }: 
                   <button
                     onClick={() => handleReact('challenge')}
                     className="w-full py-3 rounded text-sm font-semibold"
-                    style={{ background: 'rgba(185,28,28,0.55)', border: '1px solid rgba(239,68,68,0.4)', color: '#fca5a5' }}
+                    style={{ background: 'rgba(198, 47, 47, 0.55)', border: '1px solid rgba(198, 47, 47, 0.4)', color: '#c62f2f' }}
                   >
                     チャレンジ（{pa.claimedCharacter}を持っていない？）
                   </button>
@@ -973,7 +973,7 @@ export default function GameBoard({ roomId, playerId, initialState, isOnline }: 
                     key={char}
                     onClick={() => handleReact('block', char)}
                     className="w-full py-3 rounded text-sm font-semibold"
-                    style={{ background: 'rgba(29,78,216,0.5)', border: '1px solid rgba(96,165,250,0.35)', color: '#93c5fd' }}
+                    style={{ background: 'rgba(47, 86, 198, 0.5)', border: '1px solid rgba(47, 115, 198, 0.35)', color: '#5c4733' }}
                   >
                     {char}でブロック
                   </button>
@@ -984,14 +984,14 @@ export default function GameBoard({ roomId, playerId, initialState, isOnline }: 
             {/* Waiting for others to react */}
             {state.phase === 'waiting_reactions' && !isWaitingMyReaction && (
               <div>
-                <p className="text-sm" style={{ color: 'rgba(180,83,9,0.55)' }}>他プレイヤーの反応を待っています...</p>
+                <p className="text-sm" style={{ color: '#5c4733' }}>他プレイヤーの反応を待っています...</p>
                 {pa && (() => {
                   const pendingNames = Object.entries(pa.reactions)
                     .filter(([, r]) => r === null)
                     .map(([id]) => state.players.find(p => p.id === id)?.name ?? id)
                     .join('、');
                   return (
-                    <p className="text-xs mt-1" style={{ color: 'rgba(245,158,11,0.7)' }}>
+                    <p className="text-xs mt-1" style={{ color: '#5c4733' }}>
                       待機中: {pendingNames || '（なし）'}
                     </p>
                   );
@@ -1002,20 +1002,20 @@ export default function GameBoard({ roomId, playerId, initialState, isOnline }: 
             {/* Block reaction */}
             {isWaitingMyBlockReaction && pa && (
               <div className="space-y-2">
-                <p className="text-sm font-semibold" style={{ color: '#fbbf24' }}>
+                <p className="text-sm font-semibold" style={{ color: '#5c4733' }}>
                   {state.players.find(p => p.id === pa.blockerId)?.name} が {pa.blockerClaimedCharacter} でブロック！
                 </p>
                 <button
                   onClick={() => handleBlockReact('allow')}
                   className="w-full py-2 rounded text-sm font-semibold"
-                  style={{ background: 'rgba(21,128,61,0.55)', border: '1px solid rgba(74,222,128,0.35)', color: '#86efac' }}
+                  style={{ background: 'rgba(47, 198, 103, 0.55)', border: '1px solid rgba(47, 198, 102, 0.35)', color: '#5c4733' }}
                 >
                   ブロックを受け入れる
                 </button>
                 <button
                   onClick={() => handleBlockReact('challenge')}
                   className="w-full py-2 rounded text-sm font-semibold"
-                  style={{ background: 'rgba(185,28,28,0.55)', border: '1px solid rgba(239,68,68,0.4)', color: '#fca5a5' }}
+                  style={{ background: 'rgba(198, 47, 47, 0.55)', border: '1px solid rgba(198, 47, 47, 0.4)', color: '#c62f2f' }}
                 >
                   チャレンジ ({pa.blockerClaimedCharacter}を持っていない?)
                 </button>
@@ -1023,13 +1023,13 @@ export default function GameBoard({ roomId, playerId, initialState, isOnline }: 
             )}
 
             {state.phase === 'waiting_block_reactions' && !isWaitingMyBlockReaction && (
-              <p className="text-sm" style={{ color: 'rgba(180,83,9,0.55)' }}>ブロックへの反応を待っています...</p>
+              <p className="text-sm" style={{ color: '#5c4733' }}>ブロックへの反応を待っています...</p>
             )}
 
             {/* Challenge resolution: show your card */}
             {isChallengedPlayer && me && (
               <div className="space-y-2">
-                <p className="text-sm font-semibold" style={{ color: '#fca5a5' }}>チャレンジされました！カードを選んで提示してください</p>
+                <p className="text-sm font-semibold" style={{ color: '#c62f2f' }}>チャレンジされました！カードを選んで提示してください</p>
                 <div className="flex gap-2 flex-wrap">
                   {me.hand.map(card => (
                     <div key={card.id} onClick={() => handleRevealForChallenge(card.id)} className="cursor-pointer">
@@ -1043,7 +1043,7 @@ export default function GameBoard({ roomId, playerId, initialState, isOnline }: 
             {/* Lose influence */}
             {isLoseInfluencePlayer && me && (
               <div className="space-y-2">
-                <p className="text-sm font-semibold" style={{ color: '#fca5a5' }}>影響力を1つ失います。カードを選んでください</p>
+                <p className="text-sm font-semibold" style={{ color: '#c62f2f' }}>影響力を1つ失います。カードを選んでください</p>
                 <div className="flex gap-2 flex-wrap">
                   {me.hand.map(card => (
                     <div key={card.id} onClick={() => handleLoseInfluence(card.id)} className="cursor-pointer">
@@ -1057,10 +1057,10 @@ export default function GameBoard({ roomId, playerId, initialState, isOnline }: 
             {/* Exchange */}
             {isExchangePlayer && me && pa?.exchangeDrawnCards && (
               <div className="space-y-2">
-                <p className="text-sm font-semibold" style={{ color: '#fbbf24' }}>
+                <p className="text-sm font-semibold" style={{ color: '#5c4733' }}>
                   {me.hand.length}枚選んで手札にする (残りは返却)
                 </p>
-                <p className="text-xs" style={{ color: 'rgba(180,83,9,0.6)' }}>選択中: {selectedCards.length}/{me.hand.length}</p>
+                <p className="text-xs" style={{ color: '#5c4733' }}>選択中: {selectedCards.length}/{me.hand.length}</p>
                 <div className="flex gap-2 flex-wrap">
                   {[...me.hand, ...pa.exchangeDrawnCards].map(card => (
                     <div key={card.id} onClick={() => toggleCardSelect(card.id)} className="cursor-pointer">
@@ -1071,7 +1071,7 @@ export default function GameBoard({ roomId, playerId, initialState, isOnline }: 
                 <button
                   onClick={handleExchange}
                   className="w-full py-2 rounded text-sm font-semibold"
-                  style={{ background: 'rgba(180,83,9,0.7)', border: '1px solid rgba(251,191,36,0.4)', color: '#fff' }}
+                  style={{ background: 'rgba(198, 112, 47, 0.7)', border: '1px solid rgba(198, 156, 47, 0.4)', color: '#4a3524' }}
                 >
                   交換確定
                 </button>
@@ -1080,36 +1080,36 @@ export default function GameBoard({ roomId, playerId, initialState, isOnline }: 
 
             {/* Waiting states */}
             {(state.phase === 'resolving_challenge' || state.phase === 'resolving_block_challenge') && !isChallengedPlayer && (
-              <p className="text-sm" style={{ color: 'rgba(180,83,9,0.55)' }}>チャレンジを解決中...</p>
+              <p className="text-sm" style={{ color: '#5c4733' }}>チャレンジを解決中...</p>
             )}
             {state.phase === 'lose_influence' && !isLoseInfluencePlayer && (
-              <p className="text-sm" style={{ color: 'rgba(180,83,9,0.55)' }}>
+              <p className="text-sm" style={{ color: '#5c4733' }}>
                 {state.players.find(p => p.id === pa?.currentLoseInfluenceEntry?.playerId)?.name} が影響力を選んでいます...
               </p>
             )}
             {state.phase === 'exchange_select' && !isExchangePlayer && (
-              <p className="text-sm" style={{ color: 'rgba(180,83,9,0.55)' }}>忍者 が探索を選んでいます...</p>
+              <p className="text-sm" style={{ color: '#5c4733' }}>忍者 が探索を選んでいます...</p>
             )}
             {/* AFK countdown / skip button */}
             {waitingForId && isOnline && (
               <div className="mt-2 text-center space-y-1">
-                <p className="text-xs" style={{ color: 'rgba(75,85,99,0.8)' }}>
+                <p className="text-xs" style={{ color: '#5c4733' }}>
                   {state.players.find(p => p.id === waitingForId)?.name} を待っています
                 </p>
                 {skipTimeoutSec > 0 ? (
                   <p className="text-xs font-semibold" style={{
-                    color: elapsedSec >= skipTimeoutSec * 0.7 ? '#ef4444' : 'rgba(245,158,11,0.7)',
+                    color: elapsedSec >= skipTimeoutSec * 0.7 ? '#c62f2f' : 'rgba(198, 142, 47, 0.7)',
                   }}>
                     残り {Math.max(0, skipTimeoutSec - elapsedSec)}秒で自動スキップ
                   </p>
                 ) : (
-                  <p className="text-xs" style={{ color: 'rgba(75,85,99,0.7)' }}>{elapsedSec}秒経過</p>
+                  <p className="text-xs" style={{ color: '#5c4733' }}>{elapsedSec}秒経過</p>
                 )}
                 {canSkip && (
                   <button
                     onClick={() => sendAction({ type: 'skip_player', playerId, targetPlayerId: waitingForId })}
                     className="text-xs px-2 py-1 rounded transition-colors"
-                    style={{ border: '1px solid rgba(185,28,28,0.5)', color: '#fca5a5' }}
+                    style={{ border: '1px solid rgba(198, 47, 47, 0.5)', color: '#c62f2f' }}
                   >
                     今すぐスキップ
                   </button>
@@ -1120,11 +1120,11 @@ export default function GameBoard({ roomId, playerId, initialState, isOnline }: 
           </div>
 
           {/* Game Log */}
-          <div className="rounded p-4" style={{ background: 'rgba(0,0,0,0.25)', border: '1px solid rgba(180,83,9,0.2)' }}>
-            <h2 className="text-xs font-bold uppercase tracking-widest mb-2" style={{ color: 'rgba(180,83,9,0.5)' }}>ゲームログ</h2>
+          <div className="rounded p-4" style={{ background: '#fffaf0', border: '1px solid rgba(198, 112, 47, 0.2)' }}>
+            <h2 className="text-xs font-bold uppercase tracking-widest mb-2" style={{ color: '#5c4733' }}>ゲームログ</h2>
             <div ref={logRef} className="max-h-48 overflow-y-auto space-y-0.5">
               {state.log.map((l, i) => (
-                <p key={i} className="text-xs" style={{ color: 'rgba(217,180,120,0.5)' }}>{l}</p>
+                <p key={i} className="text-xs" style={{ color: '#5c4733' }}>{l}</p>
               ))}
             </div>
           </div>

@@ -103,14 +103,14 @@ function LobbyInner() {
     doJoin(code);
   }
 
-  const inputCls = 'w-full px-3 py-2.5 rounded text-white text-sm border focus:outline-none focus:border-amber-600/70 transition-colors';
-  const inputStyle = { background: 'rgba(0,0,0,0.5)', borderColor: 'rgba(180,83,9,0.4)', color: '#fff' };
+  const inputCls = 'w-full px-3 py-2.5 rounded text-[#5c4733] text-sm border focus:outline-none focus:border-[rgba(198, 148, 47, 0.7)] transition-colors';
+  const inputStyle = { background: 'rgba(255, 243, 214, 0.5)', borderColor: 'rgba(198, 112, 47, 0.4)', color: '#4a3524' };
 
   return (
-    <div className="min-h-screen flex flex-col" style={{ background: '#080503' }}>
+    <div className="min-h-screen flex flex-col" style={{ backgroundColor: '#fff3d6', backgroundImage: 'radial-gradient(#f1ddae 2.5px, transparent 2.6px)', backgroundSize: '18px 18px' }}>
       {/* Spotlight */}
       <div className="fixed inset-0 pointer-events-none" style={{
-        background: 'radial-gradient(ellipse 80% 40% at 50% -5%, rgba(180,83,9,0.28) 0%, transparent 60%)',
+        background: 'radial-gradient(ellipse 80% 40% at 50% -5%, rgba(198, 112, 47, 0.28) 0%, transparent 60%)',
       }} />
 
       <div className="relative z-10 w-full max-w-sm mx-auto px-5 pt-8 pb-12 flex flex-col gap-5">
@@ -120,16 +120,16 @@ function LobbyInner() {
           <button
             onClick={() => router.push('/')}
             className="text-xs px-3 py-1.5 rounded shrink-0"
-            style={{ color: 'rgba(180,83,9,0.8)', border: '1px solid rgba(180,83,9,0.3)', background: 'rgba(0,0,0,0.3)' }}
+            style={{ color: '#5c4733', border: '1px solid rgba(198, 112, 47, 0.3)', background: '#fffaf0' }}
           >
             ← 戻る
           </button>
-          <h1 className="font-bold text-lg" style={{ color: '#fbbf24' }}>参加待ちルーム</h1>
+          <h1 className="font-bold text-lg" style={{ color: '#5c4733' }}>参加待ちルーム</h1>
         </div>
 
         {/* Name */}
         <div>
-          <label className="block mb-1.5 text-xs" style={{ color: 'rgba(217,180,120,0.6)' }}>
+          <label className="block mb-1.5 text-xs" style={{ color: '#5c4733' }}>
             あなたの名前（空欄でランダム）
           </label>
           <input
@@ -144,23 +144,23 @@ function LobbyInner() {
         {/* Room list */}
         <div>
           <div className="flex items-center justify-between mb-2">
-            <span className="text-xs font-semibold" style={{ color: 'rgba(180,83,9,0.7)' }}>
+            <span className="text-xs font-semibold" style={{ color: '#5c4733' }}>
               オープンルーム
             </span>
-            <span className="text-xs" style={{ color: 'rgba(120,53,15,0.6)' }}>3秒ごとに更新</span>
+            <span className="text-xs" style={{ color: '#5c4733' }}>3秒ごとに更新</span>
           </div>
 
           {loadingList ? (
-            <div className="py-10 text-center text-xs" style={{ color: 'rgba(120,53,15,0.6)' }}>
+            <div className="py-10 text-center text-xs" style={{ color: '#5c4733' }}>
               読み込み中...
             </div>
           ) : rooms.length === 0 ? (
             <div
               className="py-10 text-center rounded"
-              style={{ background: 'rgba(0,0,0,0.3)', border: '1px solid rgba(120,53,15,0.25)' }}
+              style={{ background: '#fffaf0', border: '2.5px solid #4a3524', boxShadow: '3px 3px 0 #4a3524' }}
             >
-              <p className="text-sm mb-1" style={{ color: 'rgba(180,120,60,0.7)' }}>参加待ちのルームがありません</p>
-              <p className="text-xs" style={{ color: 'rgba(120,53,15,0.55)' }}>ルームを作成して友達を招待しよう</p>
+              <p className="text-sm mb-1" style={{ color: '#5c4733' }}>参加待ちのルームがありません</p>
+              <p className="text-xs" style={{ color: '#5c4733' }}>ルームを作成して友達を招待しよう</p>
             </div>
           ) : (
             <div className="space-y-2">
@@ -170,32 +170,32 @@ function LobbyInner() {
                   onClick={() => handleRoomTap(room)}
                   disabled={joining}
                   className="w-full flex items-center gap-3 px-4 py-3 rounded text-left transition-colors disabled:opacity-50 group"
-                  style={{ background: 'rgba(0,0,0,0.35)', border: '1px solid rgba(180,83,9,0.4)' }}
+                  style={{ background: '#fffaf0', border: '1px solid rgba(198, 112, 47, 0.4)' }}
                 >
                   {/* Lock / globe icon */}
                   <span
                     className="shrink-0 w-7 h-7 flex items-center justify-center rounded-full"
                     style={{
-                      background: room.hasPassword ? 'rgba(120,53,15,0.3)' : 'rgba(30,58,138,0.3)',
-                      color: room.hasPassword ? '#f59e0b' : '#60a5fa',
+                      background: room.hasPassword ? 'rgba(198, 101, 47, 0.3)' : 'rgba(47, 86, 198, 0.3)',
+                      color: room.hasPassword ? '#c68e2f' : '#2f73c6',
                     }}
                   >
                     {room.hasPassword ? <LockIcon /> : <GlobeIcon />}
                   </span>
 
                   <div className="flex-1 min-w-0">
-                    <div className="font-semibold text-sm truncate" style={{ color: 'rgba(255,255,255,0.85)' }}>
+                    <div className="font-semibold text-sm truncate" style={{ color: '#5c4733' }}>
                       {room.hostName} のルーム
                     </div>
-                    <div className="text-xs mt-0.5" style={{ color: 'rgba(180,83,9,0.6)' }}>
+                    <div className="text-xs mt-0.5" style={{ color: '#5c4733' }}>
                       参加中 {room.playerCount} 人
-                      {room.hasPassword && <span className="ml-2" style={{ color: 'rgba(245,158,11,0.6)' }}>🔒 パスワード有</span>}
+                      {room.hasPassword && <span className="ml-2" style={{ color: '#5c4733' }}>🔒 パスワード有</span>}
                     </div>
                   </div>
 
                   <span
                     className="shrink-0 text-xs font-bold px-3 py-1.5 rounded"
-                    style={{ background: 'rgba(180,83,9,0.4)', color: '#fbbf24', border: '1px solid rgba(180,83,9,0.55)' }}
+                    style={{ background: 'rgba(198, 112, 47, 0.4)', color: '#5c4733', border: '1px solid rgba(198, 112, 47, 0.55)' }}
                   >
                     参加
                   </span>
@@ -207,9 +207,9 @@ function LobbyInner() {
 
         {/* Divider */}
         <div className="flex items-center gap-3">
-          <div className="flex-1 h-px" style={{ background: 'rgba(120,53,15,0.35)' }} />
-          <span className="text-xs" style={{ color: 'rgba(120,53,15,0.5)' }}>またはコードで参加</span>
-          <div className="flex-1 h-px" style={{ background: 'rgba(120,53,15,0.35)' }} />
+          <div className="flex-1 h-px" style={{ background: 'rgba(198, 101, 47, 0.35)' }} />
+          <span className="text-xs" style={{ color: '#5c4733' }}>またはコードで参加</span>
+          <div className="flex-1 h-px" style={{ background: 'rgba(198, 101, 47, 0.35)' }} />
         </div>
 
         {/* Direct code join */}
@@ -226,30 +226,30 @@ function LobbyInner() {
             onClick={handleCodeJoin}
             disabled={joining}
             className="px-4 rounded font-bold text-sm shrink-0 disabled:opacity-50"
-            style={{ background: 'rgba(21,128,61,0.7)', color: '#fff', border: '1px solid rgba(74,222,128,0.35)' }}
+            style={{ background: 'rgba(47, 198, 103, 0.7)', color: '#4a3524', border: '1px solid rgba(47, 198, 102, 0.35)' }}
           >
             →
           </button>
         </div>
 
-        {error && <p className="text-sm text-center" style={{ color: '#f87171' }}>{error}</p>}
+        {error && <p className="text-sm text-center" style={{ color: '#c62f2f' }}>{error}</p>}
       </div>
 
       {/* Password modal */}
       {pendingRoom && (
         <div
           className="fixed inset-0 z-50 flex items-end sm:items-center justify-center"
-          style={{ background: 'rgba(0,0,0,0.72)' }}
+          style={{ background: 'rgba(255, 243, 214, 0.72)' }}
           onClick={() => { setPendingRoom(null); setError(''); }}
         >
           <div
             className="rounded-t-2xl sm:rounded-2xl w-full sm:max-w-sm p-6 space-y-4"
-            style={{ background: '#0d0a07', border: '1px solid rgba(180,83,9,0.4)' }}
+            style={{ background: '#f8eccf', border: '1px solid rgba(198, 112, 47, 0.4)' }}
             onClick={e => e.stopPropagation()}
           >
             <div>
-              <h2 className="font-bold text-base mb-1" style={{ color: '#fbbf24' }}>🔒 パスワードを入力</h2>
-              <p className="text-xs" style={{ color: 'rgba(217,180,120,0.5)' }}>
+              <h2 className="font-bold text-base mb-1" style={{ color: '#5c4733' }}>🔒 パスワードを入力</h2>
+              <p className="text-xs" style={{ color: '#5c4733' }}>
                 {pendingRoom.hostName} のルームはパスワードで保護されています
               </p>
             </div>
@@ -263,12 +263,12 @@ function LobbyInner() {
               style={inputStyle}
               onKeyDown={e => e.key === 'Enter' && doJoin(pendingRoom.id, password)}
             />
-            {error && <p className="text-sm" style={{ color: '#f87171' }}>{error}</p>}
+            {error && <p className="text-sm" style={{ color: '#c62f2f' }}>{error}</p>}
             <div className="flex gap-2 pt-1">
               <button
                 onClick={() => { setPendingRoom(null); setError(''); }}
                 className="flex-1 py-2.5 rounded text-sm"
-                style={{ background: 'rgba(0,0,0,0.3)', border: '1px solid rgba(120,53,15,0.4)', color: 'rgba(217,180,120,0.7)' }}
+                style={{ background: '#fffaf0', border: '2.5px solid #4a3524', boxShadow: '3px 3px 0 #4a3524', color: '#5c4733' }}
               >
                 キャンセル
               </button>
@@ -276,7 +276,7 @@ function LobbyInner() {
                 onClick={() => doJoin(pendingRoom.id, password)}
                 disabled={joining || !password}
                 className="flex-1 py-2.5 rounded font-bold text-sm disabled:opacity-50"
-                style={{ background: 'rgba(180,83,9,0.75)', color: '#fff', border: '1px solid rgba(251,191,36,0.3)' }}
+                style={{ background: 'rgba(198, 112, 47, 0.75)', color: '#4a3524', border: '1px solid rgba(198, 156, 47, 0.3)' }}
               >
                 {joining ? '参加中...' : '参加する'}
               </button>
