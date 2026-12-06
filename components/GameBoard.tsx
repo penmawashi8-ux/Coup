@@ -119,7 +119,7 @@ export default function GameBoard({ roomId, playerId, initialState, isOnline }: 
 
     // Events mentioning the player directly, or known high-impact keywords → big event
     const isBigEvent =
-      next.startsWith('✅') || next.startsWith('❌') ||
+      next.startsWith('成功:') || next.startsWith('失敗:') ||
       /脱落|勝利|暗殺|クーデター|影響力-1/.test(next) ||
       isActionDecl ||
       (myNameRef.current !== '' && next.includes(myNameRef.current));
@@ -133,8 +133,8 @@ export default function GameBoard({ roomId, playerId, initialState, isOnline }: 
     if (isBigEvent) {
       setTicker('');
       const kind: 'success' | 'fail' | 'elim' | 'victory' | 'neutral' =
-        next.startsWith('✅') ? 'success'
-        : next.startsWith('❌') ? 'fail'
+        next.startsWith('成功:') ? 'success'
+        : next.startsWith('失敗:') ? 'fail'
         : /勝利/.test(next) ? 'victory'
         : (/脱落|クーデター|暗殺/.test(next) && !isActionDecl) ? 'elim'
         : 'neutral';
@@ -445,7 +445,6 @@ export default function GameBoard({ roomId, playerId, initialState, isOnline }: 
     const cpuOptions = Array.from({ length: 6 }, (_, i) => i).filter(n => humanCount + n >= 2 && humanCount + n <= 6);
     return (
       <div className="min-h-screen flex items-center justify-center p-4 relative overflow-hidden" style={{ backgroundColor: '#fff3d6', backgroundImage: 'radial-gradient(#f1ddae 2.5px, transparent 2.6px)', backgroundSize: '18px 18px' }}>
-        <div className="absolute inset-0 pointer-events-none" style={{ background: 'radial-gradient(ellipse 80% 55% at 50% -8%, rgba(198, 112, 47, 0.4) 0%, transparent 65%)' }} />
         <div className="relative z-10 text-center max-w-sm w-full">
           <div className="flex items-center mb-6">
             <a href="/" className="text-xs transition-colors" style={{ color: '#5c4733' }}>← 戻る</a>
@@ -534,7 +533,6 @@ export default function GameBoard({ roomId, playerId, initialState, isOnline }: 
     const iWon = state.winner === playerId;
     return (
       <div className="min-h-screen flex items-center justify-center relative overflow-hidden" style={{ backgroundColor: '#fff3d6', backgroundImage: 'radial-gradient(#f1ddae 2.5px, transparent 2.6px)', backgroundSize: '18px 18px' }}>
-        <div className="absolute inset-0 pointer-events-none" style={{ background: 'radial-gradient(ellipse 80% 55% at 50% 0%, rgba(198, 112, 47, 0.35) 0%, transparent 65%)' }} />
         <div className="relative z-10 text-center px-6 max-w-sm w-full">
           <div
             className="text-5xl mb-3 font-black tracking-widest"
@@ -564,8 +562,6 @@ export default function GameBoard({ roomId, playerId, initialState, isOnline }: 
   return (
     <div className="min-h-screen text-[#5c4733] relative" style={{ backgroundColor: '#fff3d6', backgroundImage: 'radial-gradient(#f1ddae 2.5px, transparent 2.6px)', backgroundSize: '18px 18px' }}>
       {/* Atmospheric top glow */}
-      <div className="fixed inset-0 pointer-events-none z-0" style={{ background: 'radial-gradient(ellipse 100% 35% at 50% 0%, rgba(198, 112, 47, 0.22) 0%, transparent 60%)' }} />
-
       {/* Summary Modal */}
       {showSummary && (
         <div
@@ -666,7 +662,7 @@ export default function GameBoard({ roomId, playerId, initialState, isOnline }: 
                 <div className="rounded p-3 space-y-2 text-xs" style={{ background: '#fffaf0', border: '2.5px solid #4a3524', boxShadow: '3px 3px 0 #4a3524', color: '#5c4733' }}>
                   <div className="flex gap-2"><span className="shrink-0" style={{ color: '#5c4733' }}>✓ 成功</span><span>チャレンジされた側がカードを見せた場合 → チャレンジした側が影響力を1つ失う。見せたカードはデッキに戻し新しいカードを引く</span></div>
                   <div className="flex gap-2"><span className="shrink-0" style={{ color: '#c62f2f' }}>✗ 失敗</span><span>カードを持っていなかった場合 → チャレンジされた側が影響力を1つ失い、アクション失敗（有料アクションはコイン返還）</span></div>
-                  <div className="flex gap-2 pt-1" style={{ borderTop: '1px solid rgba(198, 101, 47, 0.3)' }}><span className="shrink-0" style={{ color: '#5c4733' }}>⚠ 注意</span><span>暗殺にチャレンジして負けた場合、チャレンジ失敗の1つ＋暗殺の1つで計2影響力を失う可能性あり</span></div>
+                  <div className="flex gap-2 pt-1" style={{ borderTop: '1px solid rgba(198, 101, 47, 0.3)' }}><span className="shrink-0" style={{ color: '#5c4733' }}>注意</span><span>暗殺にチャレンジして負けた場合、チャレンジ失敗の1つ＋暗殺の1つで計2影響力を失う可能性あり</span></div>
                 </div>
               </section>
 
@@ -739,7 +735,7 @@ export default function GameBoard({ roomId, playerId, initialState, isOnline }: 
               if (tickerTimerRef.current) clearTimeout(tickerTimerRef.current);
               // Find the victory event in the remaining queue (processCPUTurns
               // already ran to game_over so it should be there)
-              const victoryEvent = tickerQueueRef.current.find(e => /🏆|勝利/.test(e));
+              const victoryEvent = tickerQueueRef.current.find(e => /勝利/.test(e));
               tickerQueueRef.current = [];
               setTicker('');
               skipElimRef.current = true;

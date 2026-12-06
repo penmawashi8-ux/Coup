@@ -348,7 +348,7 @@ function HomeInner() {
                 style={inputStyle}
               />
               <p className="text-xs mt-1" style={{ color: '#5c4733' }}>
-                設定するとロビーで 🔒 が表示されます
+                設定するとロビーで「鍵」が表示されます
               </p>
             </div>
             <div>
@@ -421,7 +421,7 @@ function HomeInner() {
                   <div className="rounded p-3 space-y-2" style={{ background: '#fffaf0', border: '2.5px solid #4a3524', boxShadow: '3px 3px 0 #4a3524' }}>
                     <p className="font-semibold" style={{ color: '#5c4733' }}>自分のターン</p>
                     <p>アクションを1つ宣言する。キャラクターアクションは実際にそのカードを持っていなくても宣言できる（ブラフOK）。</p>
-                    <p style={{ color: '#5c4733' }}>⚠ コインが10枚以上あるときはクーデター必須。</p>
+                    <p style={{ color: '#5c4733' }}>コインが10枚以上あるときはクーデター必須。</p>
                   </div>
                   <div className="rounded p-3 space-y-2" style={{ background: '#fffaf0', border: '2.5px solid #4a3524', boxShadow: '3px 3px 0 #4a3524' }}>
                     <p className="font-semibold" style={{ color: '#5c4733' }}>他プレイヤーの反応</p>
@@ -509,7 +509,7 @@ function HomeInner() {
                 <div className="rounded p-3 space-y-2 text-xs" style={{ background: '#fffaf0', border: '2.5px solid #4a3524', boxShadow: '3px 3px 0 #4a3524', color: '#5c4733' }}>
                   <div className="flex gap-2"><span className="shrink-0" style={{ color: '#5c4733' }}>✓ 成功</span><span>チャレンジされた側がカードを見せた場合 → チャレンジした側が影響力を1つ失う。見せたカードはデッキに戻し新しいカードを引く</span></div>
                   <div className="flex gap-2"><span className="shrink-0" style={{ color: '#c62f2f' }}>✗ 失敗</span><span>カードを持っていなかった場合 → チャレンジされた側が影響力を1つ失い、アクション失敗（有料アクションはコイン返還）</span></div>
-                  <div className="flex gap-2 pt-1" style={{ borderTop: '1px solid rgba(198, 101, 47, 0.3)' }}><span className="shrink-0" style={{ color: '#5c4733' }}>⚠ 注意</span><span>暗殺にチャレンジして負けた場合、チャレンジ失敗の1つ＋暗殺の1つで計2影響力を失う可能性あり</span></div>
+                  <div className="flex gap-2 pt-1" style={{ borderTop: '1px solid rgba(198, 101, 47, 0.3)' }}><span className="shrink-0" style={{ color: '#5c4733' }}>注意</span><span>暗殺にチャレンジして負けた場合、チャレンジ失敗の1つ＋暗殺の1つで計2影響力を失う可能性あり</span></div>
                 </div>
               </section>
 

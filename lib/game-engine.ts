@@ -311,7 +311,7 @@ export function resolveChallenge(
 
   if (hasCard) {
     // Challenged player wins: challenger loses influence
-    addLog(s, `✅ ${challengedPlayer.name} が【${card!.character}】を公開 → チャレンジ失敗！${challenger.name} が影響力を失う`);
+    addLog(s, `成功: ${challengedPlayer.name} が【${card!.character}】を公開 → チャレンジ失敗！${challenger.name} が影響力を失う`);
     // Swap challenged player's card back to deck
     challengedPlayer.hand = challengedPlayer.hand.filter(c => c.id !== revealCardId);
     s.deck = shuffle([...s.deck, card!]);
@@ -334,7 +334,7 @@ export function resolveChallenge(
     }
   } else {
     // Challenged player loses: they lose influence
-    addLog(s, `❌ ${challengedPlayer.name} は【${requiredChar}】を持っていなかった → チャレンジ成功！${challengedPlayer.name} が影響力を失う`);
+    addLog(s, `失敗: ${challengedPlayer.name} は【${requiredChar}】を持っていなかった → チャレンジ成功！${challengedPlayer.name} が影響力を失う`);
 
     if (challengedPlayer.hand.length === 1) {
       const lostCard = challengedPlayer.hand[0];

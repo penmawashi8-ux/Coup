@@ -84,11 +84,11 @@ const charIcons = {
 };
 
 const charConfig: Record<Character, { grad: string; glow: string; border: string }> = {
-  将軍: { grad: 'from-[#8844b1] to-[#8844b1]', glow: 'rgba(126, 47, 198, 0.55)',  border: 'rgba(126, 47, 198, 0.55)' },
-  刺客: { grad: 'from-zinc-700 to-zinc-950',    glow: 'rgba(138, 120, 98, 0.45)', border: 'rgba(172, 155, 132, 0.5)'  },
-  海賊: { grad: 'from-[#3575bf] to-[#3575bf]',    glow: 'rgba(47, 104, 198, 0.55)',  border: 'rgba(47, 104, 198, 0.55)'  },
-  忍者: { grad: 'from-[#c6942f] to-[#c6942f]',  glow: 'rgba(198, 142, 47, 0.6)',   border: 'rgba(198, 142, 47, 0.65)'  },
-  女王: { grad: 'from-[#c0355c] to-[#c0355c]',    glow: 'rgba(198, 47, 47, 0.55)',   border: 'rgba(198, 47, 47, 0.55)'   },
+  将軍: { grad: 'bg-[#8844b1]', glow: 'rgba(126, 47, 198, 0.55)',  border: 'rgba(126, 47, 198, 0.55)' },
+  刺客: { grad: 'bg-[#6b5a46]',    glow: 'rgba(138, 120, 98, 0.45)', border: 'rgba(172, 155, 132, 0.5)'  },
+  海賊: { grad: 'bg-[#3575bf]',    glow: 'rgba(47, 104, 198, 0.55)',  border: 'rgba(47, 104, 198, 0.55)'  },
+  忍者: { grad: 'bg-[#c6942f]',  glow: 'rgba(198, 142, 47, 0.6)',   border: 'rgba(198, 142, 47, 0.65)'  },
+  女王: { grad: 'bg-[#c0355c]',    glow: 'rgba(198, 47, 47, 0.55)',   border: 'rgba(198, 47, 47, 0.55)'   },
 };
 
 interface Props {
@@ -136,7 +136,7 @@ export default function CardDisplay({ character, faceDown, small, selected, onCl
     <div
       onClick={onClick}
       className={`
-        ${h} rounded relative bg-gradient-to-br ${cfg.grad}
+        ${h} rounded relative ${cfg.grad}
         flex flex-col items-center justify-center gap-1
         cursor-${onClick ? 'pointer' : 'default'}
         select-none transition-all duration-150
@@ -161,7 +161,7 @@ export default function CardDisplay({ character, faceDown, small, selected, onCl
           <span className="absolute bottom-[-1px] right-[-1px] w-1.5 h-1.5 border-b border-r pointer-events-none" style={{ borderColor: cfg.border }} />
         </>
       )}
-      <div style={{ color: '#5c4733', filter: dead ? undefined : `drop-shadow(0 0 7px ${cfg.glow})` }}>
+      <div style={{ color: '#5c4733', filter: dead ? undefined : `drop-shadow(3px 3px 0 #4a3524)` }}>
         <Icon size={iconSize} />
       </div>
       <span className={`font-bold ${small ? 'text-xs' : 'text-sm'} text-center px-1`} style={{ color: '#5c4733' }}>

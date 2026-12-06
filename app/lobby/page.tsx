@@ -108,11 +108,6 @@ function LobbyInner() {
 
   return (
     <div className="min-h-screen flex flex-col" style={{ backgroundColor: '#fff3d6', backgroundImage: 'radial-gradient(#f1ddae 2.5px, transparent 2.6px)', backgroundSize: '18px 18px' }}>
-      {/* Spotlight */}
-      <div className="fixed inset-0 pointer-events-none" style={{
-        background: 'radial-gradient(ellipse 80% 40% at 50% -5%, rgba(198, 112, 47, 0.28) 0%, transparent 60%)',
-      }} />
-
       <div className="relative z-10 w-full max-w-sm mx-auto px-5 pt-8 pb-12 flex flex-col gap-5">
 
         {/* Header */}
@@ -189,7 +184,7 @@ function LobbyInner() {
                     </div>
                     <div className="text-xs mt-0.5" style={{ color: '#5c4733' }}>
                       参加中 {room.playerCount} 人
-                      {room.hasPassword && <span className="ml-2" style={{ color: '#5c4733' }}>🔒 パスワード有</span>}
+                      {room.hasPassword && <span className="ml-2" style={{ color: '#5c4733' }}>鍵 パスワード有</span>}
                     </div>
                   </div>
 
@@ -248,7 +243,7 @@ function LobbyInner() {
             onClick={e => e.stopPropagation()}
           >
             <div>
-              <h2 className="font-bold text-base mb-1" style={{ color: '#5c4733' }}>🔒 パスワードを入力</h2>
+              <h2 className="font-bold text-base mb-1" style={{ color: '#5c4733' }}>鍵 パスワードを入力</h2>
               <p className="text-xs" style={{ color: '#5c4733' }}>
                 {pendingRoom.hostName} のルームはパスワードで保護されています
               </p>
