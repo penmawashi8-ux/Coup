@@ -3,6 +3,7 @@ import { useState, useEffect } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { Suspense } from 'react';
 import CoupHeroImage from '@/components/CoupHeroImage';
+import RulesModal from '@/components/RulesModal';
 import { saveLocalState } from '@/lib/local-room';
 import type { GameState } from '@/lib/types';
 import { nameError } from '@/lib/ngName';
@@ -251,8 +252,8 @@ function HomeInner() {
             <MenuButton
               onClick={() => setShowRules(true)}
               icon={<IconBook />}
-              label="ルールを見る"
-              sub="キャラクターとアクションの一覧"
+              label="あそびかた"
+              sub="流れ・キャラクター・アクションの一覧"
             />
           </div>
 
@@ -392,155 +393,8 @@ function HomeInner() {
 
       </div>
 
-      {/* Rules modal */}
-      {showRules && (
-        <div
-          className="fixed inset-0 z-50 flex items-end sm:items-center justify-center"
-          style={{ background: 'rgba(255, 243, 214, 0.75)' }}
-          onClick={() => setShowRules(false)}
-        >
-          <div
-            className="rounded-t-2xl sm:rounded-2xl w-full sm:max-w-lg max-h-[90vh] flex flex-col"
-            style={{ background: '#f8eccf', border: '1px solid rgba(198, 112, 47, 0.4)' }}
-            onClick={e => e.stopPropagation()}
-          >
-            <div className="shrink-0 px-4 py-3 flex items-center justify-between" style={{ borderBottom: '1px solid rgba(198, 112, 47, 0.3)' }}>
-              <h2 className="font-bold text-base tracking-wide" style={{ color: '#5c4733' }}>ルール早見表</h2>
-              <button
-                onClick={() => setShowRules(false)}
-                className="text-sm font-semibold px-3 py-1.5 rounded-full"
-                style={{ background: '#fffaf0', border: '1px solid rgba(198, 112, 47, 0.35)', color: '#5c4733' }}
-              >
-                × 閉じる
-              </button>
-            </div>
-            <div
-              className="overflow-y-auto flex-1 p-4 space-y-5 text-sm"
-            >
-
-              <section>
-                <h3 className="text-xs font-bold uppercase tracking-widest mb-2" style={{ color: '#5c4733' }}>ゲームの進め方</h3>
-                <div className="space-y-2 text-xs" style={{ color: '#5c4733' }}>
-                  <div className="rounded p-3 space-y-2" style={{ background: '#fffaf0', border: '2.5px solid #4a3524', boxShadow: '3px 3px 0 #4a3524' }}>
-                    <p className="font-semibold" style={{ color: '#5c4733' }}>準備</p>
-                    <p>各プレイヤーは伏せカード2枚（影響力）と2コインを受け取ってスタート。</p>
-                  </div>
-                  <div className="rounded p-3 space-y-2" style={{ background: '#fffaf0', border: '2.5px solid #4a3524', boxShadow: '3px 3px 0 #4a3524' }}>
-                    <p className="font-semibold" style={{ color: '#5c4733' }}>自分のターン</p>
-                    <p>アクションを1つ宣言する。キャラクターアクションは実際にそのカードを持っていなくても宣言できる（ブラフOK）。</p>
-                    <p style={{ color: '#5c4733' }}>コインが10枚以上あるときはクーデター必須。</p>
-                  </div>
-                  <div className="rounded p-3 space-y-2" style={{ background: '#fffaf0', border: '2.5px solid #4a3524', boxShadow: '3px 3px 0 #4a3524' }}>
-                    <p className="font-semibold" style={{ color: '#5c4733' }}>他プレイヤーの反応</p>
-                    <div className="space-y-1.5">
-                      <p><span style={{ color: '#c62f2f' }}>チャレンジ</span> — 「そのキャラ持ってないだろ」と疑う。チャレンジされた側がカードを公開して証明。</p>
-                      <p className="pl-3" style={{ color: '#5c4733' }}>・本物を見せた → チャレンジした側が影響力-1、見せたカードは引き直し</p>
-                      <p className="pl-3" style={{ color: '#5c4733' }}>・持っていなかった → 宣言した側が影響力-1、アクション失敗</p>
-                      <p><span style={{ color: '#5c4733' }}>ブロック</span> — 対応するキャラを主張してアクションを妨害。ブロック自体もチャレンジできる。</p>
-                    </div>
-                  </div>
-                  <div className="rounded p-3" style={{ background: '#fffaf0', border: '2.5px solid #4a3524', boxShadow: '3px 3px 0 #4a3524' }}>
-                    <p className="font-semibold" style={{ color: '#5c4733' }}>脱落と勝利</p>
-                    <p className="mt-1">カードを2枚とも公開させられたプレイヤーは脱落。<span style={{ color: '#5c4733' }}>最後に残った1人が勝利。</span></p>
-                  </div>
-                </div>
-              </section>
-
-              <section>
-                <h3 className="text-xs font-bold uppercase tracking-widest mb-2" style={{ color: '#5c4733' }}>一般アクション（常に使用可）</h3>
-                <div className="space-y-1">
-                  {[
-                    { name: '収入', cost: '', effect: '財務省から 1コイン取る', block: '×', challenge: '×' },
-                    { name: '外国援助', cost: '', effect: '財務省から 2コイン取る', block: '将軍', challenge: '×' },
-                    { name: 'クーデター', cost: '7◆', effect: '対象の影響力1つを強制除去（必ず成功）', block: '×', challenge: '×' },
-                  ].map(a => (
-                    <div key={a.name} className="rounded px-3 py-2 flex gap-3 items-start" style={{ background: '#fffaf0', border: '2.5px solid #4a3524', boxShadow: '3px 3px 0 #4a3524' }}>
-                      <div className="min-w-[80px]">
-                        <span className="font-semibold text-sm" style={{ color: '#5c4733' }}>{a.name}</span>
-                        {a.cost && <span className="text-xs ml-1" style={{ color: '#5c4733' }}>{a.cost}</span>}
-                      </div>
-                      <div className="flex-1 text-xs" style={{ color: '#5c4733' }}>{a.effect}</div>
-                      <div className="text-right text-xs space-y-0.5 shrink-0">
-                        <div style={{ color: a.block === '×' ? 'rgba(193, 178, 153, 0.7)' : '#2f76c6' }}>B: {a.block}</div>
-                        <div style={{ color: a.challenge === '×' ? 'rgba(193, 178, 153, 0.7)' : '#c62f2f' }}>⚔ {a.challenge}</div>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              </section>
-
-              <section>
-                <h3 className="text-xs font-bold uppercase tracking-widest mb-2" style={{ color: '#5c4733' }}>キャラクターアクション（チャレンジされる可能性あり）</h3>
-                <div className="space-y-1">
-                  {[
-                    { char: '将軍', bg: 'rgba(132, 47, 198, 0.4)', border: 'rgba(126, 47, 198, 0.4)', symbol: '★', action: '徴収', cost: '', effect: '財務省から 3コイン取る', block: '—' },
-                    { char: '刺客', bg: 'rgba(235, 222, 194, 0.5)', border: 'rgba(172, 155, 132, 0.4)', symbol: '☠', action: '暗殺', cost: '3◆', effect: '対象の影響力1つを除去', block: '女王（対象のみ）' },
-                    { char: '海賊', bg: 'rgba(47, 86, 198, 0.4)', border: 'rgba(47, 104, 198, 0.4)', symbol: '⚓', action: '強奪', cost: '', effect: '対象から 2コイン盗む（1枚以下なら全部）', block: '忍者 / 海賊（対象のみ）' },
-                    { char: '忍者', bg: 'rgba(198, 101, 47, 0.35)', border: 'rgba(198, 142, 47, 0.45)', symbol: '✦', action: '探索', cost: '', effect: '山札から2枚引いて、手札と好きに交換し余った2枚を戻す', block: '—' },
-                  ].map(a => (
-                    <div key={a.char} className="rounded px-3 py-2" style={{ background: a.bg, border: `1px solid ${a.border}` }}>
-                      <div className="flex items-center gap-2 mb-1">
-                        <span className="text-base">{a.symbol}</span>
-                        <span className="font-bold text-sm text-[#5c4733]">{a.char}</span>
-                        <span className="font-semibold text-xs" style={{ color: '#5c4733' }}>→ {a.action}</span>
-                        {a.cost && <span className="text-xs" style={{ color: '#5c4733' }}>{a.cost}</span>}
-                      </div>
-                      <p className="text-xs ml-6" style={{ color: '#5c4733' }}>{a.effect}</p>
-                      {a.block !== '—' && <p className="text-xs ml-6 mt-0.5" style={{ color: '#5c4733' }}>ブロック: {a.block}</p>}
-                    </div>
-                  ))}
-                </div>
-              </section>
-
-              <section>
-                <h3 className="text-xs font-bold uppercase tracking-widest mb-2" style={{ color: '#5c4733' }}>ブロック（カウンターアクション）</h3>
-                <div className="rounded overflow-hidden" style={{ border: '2.5px solid #4a3524', boxShadow: '3px 3px 0 #4a3524' }}>
-                  {[
-                    { blocker: '将軍 ★', blocks: '外国援助', who: '誰でも', color: '#7a2fc6' },
-                    { blocker: '女王 ♛', blocks: '暗殺', who: '対象プレイヤーのみ', color: '#c62f2f' },
-                    { blocker: '忍者 ✦', blocks: '強奪', who: '対象プレイヤーのみ', color: '#5c4733' },
-                    { blocker: '海賊 ⚓', blocks: '強奪', who: '対象プレイヤーのみ', color: '#5c4733' },
-                  ].map((b, i) => (
-                    <div key={b.blocker + b.blocks} className="px-3 py-2 flex items-center gap-2" style={{ background: '#fffaf0', borderTop: i > 0 ? '1px solid rgba(198, 101, 47, 0.2)' : undefined }}>
-                      <span className="font-semibold min-w-[120px] text-xs" style={{ color: b.color }}>{b.blocker}</span>
-                      <span className="text-xs" style={{ color: '#5c4733' }}>が</span>
-                      <span className="font-semibold text-xs" style={{ color: '#5c4733' }}>{b.blocks}</span>
-                      <span className="text-xs ml-auto" style={{ color: '#5c4733' }}>{b.who}</span>
-                    </div>
-                  ))}
-                </div>
-              </section>
-
-              <section>
-                <h3 className="text-xs font-bold uppercase tracking-widest mb-2" style={{ color: '#5c4733' }}>チャレンジのルール</h3>
-                <div className="rounded p-3 space-y-2 text-xs" style={{ background: '#fffaf0', border: '2.5px solid #4a3524', boxShadow: '3px 3px 0 #4a3524', color: '#5c4733' }}>
-                  <div className="flex gap-2"><span className="shrink-0" style={{ color: '#5c4733' }}>✓ 成功</span><span>チャレンジされた側がカードを見せた場合 → チャレンジした側が影響力を1つ失う。見せたカードはデッキに戻し新しいカードを引く</span></div>
-                  <div className="flex gap-2"><span className="shrink-0" style={{ color: '#c62f2f' }}>✗ 失敗</span><span>カードを持っていなかった場合 → チャレンジされた側が影響力を1つ失い、アクション失敗（有料アクションはコイン返還）</span></div>
-                  <div className="flex gap-2 pt-1" style={{ borderTop: '1px solid rgba(198, 101, 47, 0.3)' }}><span className="shrink-0" style={{ color: '#5c4733' }}>注意</span><span>暗殺にチャレンジして負けた場合、チャレンジ失敗の1つ＋暗殺の1つで計2影響力を失う可能性あり</span></div>
-                </div>
-              </section>
-
-              <section>
-                <h3 className="text-xs font-bold uppercase tracking-widest mb-2" style={{ color: '#5c4733' }}>影響力・勝利条件</h3>
-                <div className="rounded p-3 space-y-1 text-xs" style={{ background: '#fffaf0', border: '2.5px solid #4a3524', boxShadow: '3px 3px 0 #4a3524', color: '#5c4733' }}>
-                  <p>各プレイヤーは2枚の伏せカード（影響力）を持つ</p>
-                  <p>影響力を失うたびにカードを1枚公開する</p>
-                  <p>2枚とも公開されたプレイヤーは脱落</p>
-                  <p className="font-semibold" style={{ color: '#5c4733' }}>最後に残った1人が勝利</p>
-                </div>
-              </section>
-
-              <button
-                onClick={() => setShowRules(false)}
-                className="w-full mt-2 font-semibold py-4 rounded text-base"
-                style={{ background: '#fffaf0', border: '1px solid rgba(198, 112, 47, 0.35)', color: '#5c4733' }}
-              >
-                閉じる
-              </button>
-            </div>
-          </div>
-        </div>
-      )}
+      {/* あそびかた。対局画面と同じものを使う */}
+      <RulesModal open={showRules} onClose={() => setShowRules(false)} />
     </div>
   );
 }
