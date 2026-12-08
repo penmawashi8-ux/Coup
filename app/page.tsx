@@ -268,10 +268,11 @@ function HomeInner() {
           {/* Back to boardgamecat.com */}
           <a
             href="https://boardgamecat.com"
+            target="_top"
             className="mt-4 w-full py-3 rounded text-xs text-center block"
             style={{ color: '#4a3524', border: '2.5px solid #4a3524', boxShadow: '3px 3px 0 #4a3524', background: '#fffaf0' }}
           >
-            ← boardgamecat.com トップへ戻る
+            ← ボドゲ広場へもどる
           </a>
         </>)}
 
