@@ -5,6 +5,7 @@ import { Suspense } from 'react';
 import CoupHeroImage from '@/components/CoupHeroImage';
 import { saveLocalState } from '@/lib/local-room';
 import type { GameState } from '@/lib/types';
+import { nameError } from '@/lib/ngName';
 
 const RANDOM_NAMES = [
   'スパイ', '詐欺師', '公爵', '大使', '伯爵', '革命家',
@@ -134,11 +135,15 @@ function HomeInner() {
     if (join) router.push(`/lobby`);
   }, [searchParams, router]);
 
+  // 下ネタの名前は、同じ部屋の人の画面にそのまま出てしまうので入力の時点で止める
+  const nameNg = nameError(name);
+
   function resolvedName() {
     return name.trim() || randomName();
   }
 
   async function startCPUGame() {
+    if (nameNg) { setError(nameNg); return; }
     setLoading(true);
     setError('');
     const cpuCount = totalPlayers - 1;
@@ -157,6 +162,7 @@ function HomeInner() {
   }
 
   async function createOnlineRoom() {
+    if (nameNg) { setError(nameNg); return; }
     setLoading(true);
     setError('');
     const { ok, data } = await apiPost('/api/room', {

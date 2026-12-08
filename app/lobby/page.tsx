@@ -4,6 +4,7 @@ import { useRouter } from 'next/navigation';
 import { Suspense } from 'react';
 import type { LobbyEntry } from '@/lib/types';
 import { usePolling } from '@/lib/use-polling';
+import { nameError } from '@/lib/ngName';
 
 const RANDOM_NAMES = [
   'スパイ', '詐欺師', '公爵', '大使', '伯爵', '革命家',
@@ -65,6 +66,8 @@ function LobbyInner() {
   usePolling(fetchRooms, 10_000);
 
   async function doJoin(roomId: string, pw?: string) {
+    const ng = nameError(name);
+    if (ng) { setError(ng); return; }
     const playerName = name.trim() || placeholder;
     setJoining(true);
     setError('');

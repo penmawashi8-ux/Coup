@@ -3,6 +3,7 @@ import { v4 as uuidv4 } from 'uuid';
 import { createGame } from '@/lib/game-engine';
 import { setRoom } from '@/lib/store';
 import { addLobbyEntry } from '@/lib/lobby-store';
+import { isBadName } from '@/lib/ngName';
 
 export async function POST(req: Request) {
   const body = await req.json();
@@ -13,6 +14,11 @@ export async function POST(req: Request) {
     password?: string;
     skipTimeoutSec?: number;
   };
+
+  // 画面側でも止めているが、API を直接叩かれると素通りするのでここでも見る
+  if (isBadName(playerName)) {
+    return NextResponse.json({ error: 'その名前は使えません。' }, { status: 400 });
+  }
 
   const roomId = uuidv4().slice(0, 6).toUpperCase();
   const hostId = uuidv4();
