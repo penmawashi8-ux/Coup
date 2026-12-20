@@ -210,6 +210,7 @@ function HomeInner() {
 
           {/* Title */}
           <h1
+            data-embed-hide
             className="font-black tracking-[0.25em] leading-none"
             style={{
               fontSize: '3.4rem',
@@ -221,7 +222,7 @@ function HomeInner() {
           </h1>
 
           {/* Subtitle */}
-          <div className="flex items-center w-full gap-3 mt-3 mb-8">
+          <div className="flex items-center w-full gap-3 mt-3 mb-8" data-embed-hide>
             <div className="flex-1 h-px" style={{ background: 'rgba(74, 53, 36, 0.3)' }} />
             <p className="text-xs tracking-widest whitespace-nowrap" style={{ color: '#5c4733' }}>
               ブラフと心理戦のカードゲーム
