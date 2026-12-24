@@ -11,6 +11,9 @@ import {
   mustCoup,
 } from './game-engine';
 
+// 手元に残したい順
+const CARD_PRIORITY: Character[] = ['刺客', '将軍', '海賊', '忍者', '女王'];
+
 function rand(n: number): number {
   return Math.floor(Math.random() * n);
 }
@@ -23,13 +26,19 @@ function influenceCount(player: Player): number {
   return player.hand.length;
 }
 
-// Pick the most threatening target (most coins + influences)
+// 点の一番高い相手を選ぶ。同点ならくじ引き（席順で決めると、いつも同じ人がねらわれる）
+function pickHighest(players: Player[], score: (p: Player) => number): Player {
+  const best = Math.max(...players.map(score));
+  const top = players.filter(p => score(p) === best);
+  return top[rand(top.length)];
+}
+
+// いちばん手ごわい相手（コインと影響力が多い）をねらう。人間かCPUかは見ない
 function pickTarget(state: GameState, actorId: string): Player {
-  const others = getAlivePlayers(state).filter(p => p.id !== actorId && !p.isCPU);
-  if (others.length === 0) {
-    return getAlivePlayers(state).find(p => p.id !== actorId)!;
-  }
-  return others.sort((a, b) => (b.coins + b.hand.length * 5) - (a.coins + a.hand.length * 5))[0];
+  return pickHighest(
+    getAlivePlayers(state).filter(p => p.id !== actorId),
+    p => p.coins + p.hand.length * 5
+  );
 }
 
 export function cpuChooseAction(state: GameState): {
@@ -65,7 +74,7 @@ export function cpuChooseAction(state: GameState): {
   if (hasCharacter(actor, '海賊') && available.includes('steal')) {
     const targets = getAlivePlayers(state).filter(p => p.id !== actor.id && p.coins >= 1);
     if (targets.length > 0) {
-      const target = targets.sort((a, b) => b.coins - a.coins)[0];
+      const target = pickHighest(targets, p => p.coins);
       return { action: 'steal', targetId: target.id };
     }
   }
@@ -174,20 +183,18 @@ export function cpuChooseBlockReaction(
 
 export function cpuChooseLoseInfluence(state: GameState, cpuId: string): string {
   const cpu = getPlayer(state, cpuId)!;
-  // Lose the card that is least useful — sort most dispensable first (highest index)
-  const priority: Character[] = ['女王', '将軍', '忍者', '海賊', '刺客'];
+  // 大事でない札から捨てる。大事な順は cpuChooseExchangeCards と同じ
   const sorted = [...cpu.hand].sort((a, b) => {
-    return priority.indexOf(b.character) - priority.indexOf(a.character);
+    return CARD_PRIORITY.indexOf(b.character) - CARD_PRIORITY.indexOf(a.character);
   });
-  return sorted[0]?.id ?? cpu.hand[0].id;
+  return sorted[0].id;
 }
 
 export function cpuChooseExchangeCards(state: GameState, cpuId: string, allCards: Card[]): string[] {
   const cpu = getPlayer(state, cpuId)!;
   const handSize = cpu.hand.length;
-  const priority: Character[] = ['刺客', '将軍', '海賊', '忍者', '女王'];
   const sorted = [...allCards].sort((a, b) => {
-    return priority.indexOf(a.character) - priority.indexOf(b.character);
+    return CARD_PRIORITY.indexOf(a.character) - CARD_PRIORITY.indexOf(b.character);
   });
   return sorted.slice(0, handSize).map(c => c.id);
 }

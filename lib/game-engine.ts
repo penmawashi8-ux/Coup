@@ -417,6 +417,8 @@ export function chooseLoseInfluence(state: GameState, playerId: string, cardId: 
 function handleContinuation(s: GameState): GameState {
   const pa = s.pendingAction!;
   const cont = pa.continuationAfterChallenge as string | undefined;
+  // 一度使ったら消す。残しておくと、暗殺で札を選んだあとにもう一度ここへ来て、暗殺が2回起きる
+  pa.continuationAfterChallenge = undefined;
 
   if (cont === 'action_fails') return actionFails(s);
   if (cont === 'resolve_action') {
