@@ -2,6 +2,7 @@
 
 import { useState, useEffect, useLayoutEffect, useCallback, useRef } from 'react';
 import RulesModal from './RulesModal';
+import { copyText } from '@/lib/copyText';
 import type { GameState, ActionType, Character } from '@/lib/types';
 import CardDisplay from './CardDisplay';
 import { sounds } from '@/lib/sounds';
@@ -90,6 +91,7 @@ export default function GameBoard({ roomId, playerId, initialState, isOnline }: 
   const [eventOverlay, setEventOverlay] = useState<{ text: string; kind: 'success' | 'fail' | 'elim' | 'victory' | 'neutral' } | null>(null);
   const [showSummary, setShowSummary] = useState(false);
   const [lobbyCpuCount, setLobbyCpuCount] = useState(0);
+  const [copied, setCopied] = useState<'code' | 'url' | 'fail' | null>(null);
   const [elapsedSec, setElapsedSec] = useState(0);
   const logRef = useRef<HTMLDivElement>(null);
   const prevLogRef = useRef<string[]>([...initialState.log]);
@@ -434,6 +436,13 @@ export default function GameBoard({ roomId, playerId, initialState, isOnline }: 
     return [];
   };
 
+  // コピーできたかどうかを必ず画面に出す。記事の中（iframe）では断られることがある
+  const handleCopy = async (kind: 'code' | 'url', text: string) => {
+    const ok = await copyText(text);
+    setCopied(ok ? kind : 'fail');
+    setTimeout(() => setCopied(null), ok ? 2000 : 6000);
+  };
+
   const blockOptions = getBlockOptions();
   const canBlockAction = blockOptions.length > 0;
 
@@ -459,20 +468,23 @@ export default function GameBoard({ roomId, playerId, initialState, isOnline }: 
                 <p className="text-4xl font-mono font-bold tracking-widest" style={{ color: '#5c4733' }}>{roomId}</p>
               </div>
               <button
-                onClick={() => navigator.clipboard.writeText(roomId)}
+                onClick={() => handleCopy('code', roomId)}
                 className="w-full text-sm py-2 rounded transition-colors"
                 style={{ background: '#fffaf0', border: '1px solid rgba(198, 112, 47, 0.35)', color: '#5c4733' }}
               >
-                コードをコピー
+                {copied === 'code' ? 'コピーしました！' : 'コードをコピー'}
               </button>
               {joinUrl && (
                 <button
-                  onClick={() => navigator.clipboard.writeText(joinUrl)}
+                  onClick={() => handleCopy('url', joinUrl)}
                   className="w-full text-sm py-2 rounded transition-colors"
                   style={{ background: '#fffaf0', border: '1px solid rgba(198, 112, 47, 0.35)', color: '#5c4733' }}
                 >
-                  参加URLをコピー
+                  {copied === 'url' ? 'コピーしました！' : '参加URLをコピー'}
                 </button>
+              )}
+              {copied === 'fail' && (
+                <p className="text-xs" role="status" style={{ color: '#c62f2f' }}>コピーできませんでした。上のコードを友達に伝えてください</p>
               )}
               <p className="text-xs" style={{ color: '#5c4733' }}>友達はホームの「ルームに参加」からコードを入力</p>
             </div>
