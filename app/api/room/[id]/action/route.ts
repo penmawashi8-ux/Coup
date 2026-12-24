@@ -47,7 +47,10 @@ function processCPUTurns(state: GameState): GameState {
   let s = state;
   let safetyCounter = 0;
 
-  while (safetyCounter++ < 50) {
+  // 人間が脱落したあとは、CPUだけで決着まで進める。人数が多いと100手を超えることが
+  // あり、50で打ち切っていたときは途中の場面で返して、そのまま誰も動かせなくなっていた。
+  // コインが10枚たまるとクーデターが強制なので必ず終わる。上限は万一の無限ループよけ。
+  while (safetyCounter++ < 5000) {
     if (s.phase === 'game_over') break;
 
     if (s.phase === 'action_select') {
