@@ -1,7 +1,7 @@
 import { NextResponse } from 'next/server';
 import { v4 as uuidv4 } from 'uuid';
 import { getRoom, setRoom } from '@/lib/store';
-import { updateLobbyPlayerCount } from '@/lib/lobby-store';
+import { removeLobbyEntry, updateLobbyPlayerCount } from '@/lib/lobby-store';
 import type { Player } from '@/lib/types';
 import { isBadName } from '@/lib/ngName';
 
@@ -15,11 +15,21 @@ export async function POST(req: Request, { params }: { params: Promise<{ id: str
   }
 
   const state = await getRoom(id);
-  if (!state) return NextResponse.json({ error: 'Room not found' }, { status: 404 });
-  if (state.phase !== 'lobby') return NextResponse.json({ error: 'Game already started' }, { status: 400 });
+  // 一覧は1つの索引を読んで書き戻す方式なので、更新が重なると、始まった部屋や
+  // 消えた部屋が一覧に残ることがある。入れなかったときに、ここで一覧から外す。
+  if (!state || state.phase !== 'lobby') {
+    await removeLobbyEntry(id);
+    return state
+      ? NextResponse.json({ error: 'この部屋のゲームは、もう始まっています。' }, { status: 400 })
+      : NextResponse.json({ error: '部屋が見つかりません。コードを確かめてください。' }, { status: 404 });
+  }
 
   if (state.password && state.password !== (password ?? '')) {
     return NextResponse.json({ error: 'パスワードが違います' }, { status: 403 });
+  }
+
+  if (state.players.filter(p => !p.isCPU).length >= 6) {
+    return NextResponse.json({ error: 'この部屋は満員です（6人まで）。' }, { status: 400 });
   }
 
   const newPlayerId = uuidv4();

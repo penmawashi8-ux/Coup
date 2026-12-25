@@ -19,7 +19,8 @@ declare global {
 }
 
 const INDEX_PATH = 'coup-lobby-index.json';
-const ROOM_TTL_MS = 2 * 60 * 60 * 1000;
+// 作った人が何も言わずに画面を閉じた部屋は、この時間がたつまで一覧に残る
+const ROOM_TTL_MS = 30 * 60 * 1000;
 // list() is a Blob *advanced operation*. The lobby page polls /api/lobby every
 // 3s, so a per-request list() costs 1,200 operations per hour per open tab.
 // Discovery only has to run when the derived URL is wrong, so rate-limit it.
@@ -183,6 +184,8 @@ export async function removeLobbyEntry(id: string): Promise<void> {
   try {
     const existing = await readIndex(true);
     const filtered = existing.filter(r => r.id !== id);
+    // 載っていないなら書かない（でたらめなコードで参加されるたびに書き込みが増えるのを防ぐ）
+    if (filtered.length === existing.length) return;
     await writeIndex(filtered);
   } catch (e) {
     console.error('[lobby-store] removeLobbyEntry failed:', e);

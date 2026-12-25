@@ -81,6 +81,7 @@ function LobbyInner() {
       if (!res.ok) {
         setError(data.error ?? 'エラーが発生しました');
         setJoining(false);
+        fetchRooms();
         return;
       }
       router.push(`/r/${roomId}?pid=${data.playerId}&online=1`);
@@ -145,7 +146,7 @@ function LobbyInner() {
             <span className="text-xs font-semibold" style={{ color: '#5c4733' }}>
               オープンルーム
             </span>
-            <span className="text-xs" style={{ color: '#5c4733' }}>3秒ごとに更新</span>
+            <span className="text-xs" style={{ color: '#5c4733' }}>10秒ごとに更新</span>
           </div>
 
           {loadingList ? (

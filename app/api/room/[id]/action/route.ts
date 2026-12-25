@@ -160,19 +160,20 @@ export async function POST(req: Request, { params }: { params: Promise<{ id: str
   const isCPUGame = !!(body.clientState && body.clientState.players.filter(p => !p.isCPU).length === 1);
   let state = (isCPUGame && body.clientState) ? body.clientState : await getRoom(id);
   if (!state && body.clientState) state = body.clientState;
-  if (!state) return NextResponse.json({ error: 'Room not found' }, { status: 404 });
+  if (!state) return NextResponse.json({ error: '部屋が見つかりません。' }, { status: 404 });
 
   try {
     switch (body.type) {
       case 'start_game': {
         if (state.phase !== 'lobby') break;
         if (state.hostId !== body.playerId) {
-          return NextResponse.json({ error: 'Only host can start' }, { status: 403 });
+          return NextResponse.json({ error: '始められるのは部屋を作った人だけです。' }, { status: 403 });
         }
         const playerDefs = state.players.map(p => ({ id: p.id, name: p.name, isCPU: p.isCPU }));
         let cpuIdx = playerDefs.filter(p => p.isCPU).length + 1;
         // Add requested CPUs from host, then ensure minimum 2 players
-        const requestedCPUs = body.cpuCount ?? 0;
+        // CPUの数を選んだあとに人が入ると6人を超えるので、ここで6人までにそろえる
+        const requestedCPUs = Math.min(body.cpuCount ?? 0, 6 - playerDefs.length);
         for (let i = 0; i < requestedCPUs; i++) {
           playerDefs.push({ id: uuidv4(), name: `CPU ${cpuIdx++}`, isCPU: true });
         }
@@ -193,7 +194,7 @@ export async function POST(req: Request, { params }: { params: Promise<{ id: str
       case 'declare_action': {
         const current = getCurrentPlayer(state);
         if (current.id !== body.playerId) {
-          return NextResponse.json({ error: 'Not your turn' }, { status: 400 });
+          return NextResponse.json({ error: 'いまはあなたの番ではありません。' }, { status: 400 });
         }
         state = declareAction(state, body.playerId, body.action, body.targetId);
         state = processCPUTurns(state);
@@ -238,7 +239,7 @@ export async function POST(req: Request, { params }: { params: Promise<{ id: str
     }
   } catch (e) {
     console.error(e);
-    return NextResponse.json({ error: 'Game error' }, { status: 500 });
+    return NextResponse.json({ error: 'うまく進められませんでした。もう一度押してください。' }, { status: 500 });
   }
 
   await setRoom(id, state);

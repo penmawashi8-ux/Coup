@@ -274,7 +274,7 @@ export default function GameBoard({ roomId, playerId, initialState, isOnline }: 
       setSelectedTarget(null);
       setSelectedCards([]);
     } catch {
-      setError('Network error');
+      setError('通信できませんでした。電波のよい所でもう一度押してください。');
     }
   }
   // Keep ref current so auto-skip effect can call sendAction without stale closures
