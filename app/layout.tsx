@@ -4,11 +4,14 @@ import "./globals.css";
 import VersionBanner from "@/components/VersionBanner";
 import HandoffBridge from "@/components/HandoffBridge";
 
+// 日本語フォントは文字の範囲ごとに百個以上に分かれていて、先読みすると開くたびに
+// 全部（2書体で359個）を取りに行き、画面が出るまで数秒かかる。使う文字のぶんだけにする。
 // 本文・UI
 const bodyFont = Zen_Kaku_Gothic_New({
   variable: "--font-body",
   weight: ["400", "500", "700"],
   subsets: ["latin"],
+  preload: false,
 });
 
 // 見出し・ゲーム名。本文と役割を分ける
@@ -16,6 +19,7 @@ const headFont = Zen_Maru_Gothic({
   variable: "--font-head",
   weight: ["700", "900"],
   subsets: ["latin"],
+  preload: false,
 });
 
 // 公開ドメイン。vercel.app のURLを入れると canonical と og:url が
