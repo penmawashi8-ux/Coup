@@ -15,7 +15,7 @@ export async function POST(req: Request, { params }: { params: Promise<{ id: str
   }
 
   const state = await getRoom(id);
-  // 一覧は1つの索引を読んで書き戻す方式なので、更新が重なると、始まった部屋や
+  // 待合室の一覧は1つの索引を読んで書き戻す方式なので、更新が重なると、始まった部屋や
   // 消えた部屋が一覧に残ることがある。入れなかったときに、ここで一覧から外す。
   if (!state || state.phase !== 'lobby') {
     await removeLobbyEntry(id);
