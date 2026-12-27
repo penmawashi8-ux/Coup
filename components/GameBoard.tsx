@@ -2,6 +2,7 @@
 
 import { useState, useEffect, useLayoutEffect, useCallback, useRef } from 'react';
 import RulesModal from './RulesModal';
+import NextGames from './NextGames';
 import { copyText } from '@/lib/copyText';
 import type { GameState, ActionType, Character } from '@/lib/types';
 import CardDisplay from './CardDisplay';
@@ -545,7 +546,7 @@ export default function GameBoard({ roomId, playerId, initialState, isOnline }: 
     const winner = state.players.find(p => p.id === state.winner);
     const iWon = state.winner === playerId;
     return (
-      <div className="min-h-screen flex items-center justify-center relative overflow-hidden" style={{ backgroundColor: '#fff3d6', backgroundImage: 'radial-gradient(#f1ddae 2.5px, transparent 2.6px)', backgroundSize: '18px 18px' }}>
+      <div className="min-h-screen flex items-center justify-center relative overflow-x-hidden py-6" style={{ backgroundColor: '#fff3d6', backgroundImage: 'radial-gradient(#f1ddae 2.5px, transparent 2.6px)', backgroundSize: '18px 18px' }}>
         <div className="relative z-10 text-center px-6 max-w-sm w-full">
           <div
             className="text-5xl mb-3 font-black tracking-widest"
@@ -567,6 +568,7 @@ export default function GameBoard({ roomId, playerId, initialState, isOnline }: 
           >
             ホームへ戻る
           </a>
+          <NextGames />
         </div>
       </div>
     );
