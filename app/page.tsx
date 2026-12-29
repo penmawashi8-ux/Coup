@@ -111,7 +111,7 @@ function MenuButton({ onClick, icon, label, sub }: {
       <span className="text-[#5c4733] shrink-0 relative z-10">{icon}</span>
       <span className="flex-1 text-left relative z-10">
         <span className="block font-bold text-base text-[#5c4733] tracking-wide">{label}</span>
-        <span className="block text-xs mt-0.5" style={{ color: '#5c4733' }}>{sub}</span>
+        <span className="block text-xs mt-0.5 text-balance" style={{ color: '#5c4733' }}>{sub}</span>
       </span>
       <span className="text-[#5c4733] text-xs relative z-10">◆</span>
     </button>
