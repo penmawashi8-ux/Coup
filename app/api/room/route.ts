@@ -1,7 +1,7 @@
-import { NextResponse } from 'next/server';
+import { NextResponse, after } from 'next/server';
 import { v4 as uuidv4 } from 'uuid';
 import { createGame } from '@/lib/game-engine';
-import { setRoom } from '@/lib/store';
+import { setRoom, removeOldRooms } from '@/lib/store';
 import { addLobbyEntry } from '@/lib/lobby-store';
 import { isBadName } from '@/lib/ngName';
 
@@ -55,6 +55,7 @@ export async function POST(req: Request) {
     }
 
     await setRoom(roomId, state, { force: true });
+    after(async () => { await removeOldRooms(); });
     return NextResponse.json({ roomId, playerId: hostId, lobbyError });
   }
 

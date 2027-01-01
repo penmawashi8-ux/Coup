@@ -169,3 +169,33 @@ export async function setRoom(
     console.error('[store] blob write failed:', e);
   }
 }
+
+// 1日以上だれも手を進めていない部屋（名前と対局の内容）を消す。
+// list() は advanced operation なので、オンラインの部屋を作ったときに、
+// 1つのインスタンスで6時間に1回まで。1度に消すのは200部屋まで（残りは次の回）。
+const OLD_MS = 24 * 60 * 60 * 1000;
+const CLEAN_EVERY_MS = 6 * 60 * 60 * 1000;
+let cleanedAt = 0;
+
+export async function removeOldRooms(): Promise<number> {
+  const now = Date.now();
+  if (!useBlob() || now - cleanedAt < CLEAN_EVERY_MS) return 0;
+  cleanedAt = now;
+  try {
+    const { list, del } = await import('@vercel/blob');
+    const old = oldRoomUrls((await list({ prefix: 'coup-room-', limit: 1000 })).blobs, now);
+    const some = old.slice(0, 200);
+    for (let i = 0; i < some.length; i += 100) await del(some.slice(i, i + 100));
+    return some.length;
+  } catch (e) {
+    console.error('[store] removeOldRooms failed:', e);
+    return 0;
+  }
+}
+
+/** uploadedAt は最後に手が進んだ時刻（1手ごとに書き直しているため） */
+export function oldRoomUrls(blobs: { url: string; pathname: string; uploadedAt: Date }[], now: number): string[] {
+  return blobs
+    .filter(b => /^coup-room-[\w-]+\.json$/.test(b.pathname) && now - new Date(b.uploadedAt).getTime() > OLD_MS)
+    .map(b => b.url);
+}
