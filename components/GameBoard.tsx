@@ -2,6 +2,7 @@
 
 import { useState, useEffect, useLayoutEffect, useCallback, useRef } from 'react';
 import RulesModal from './RulesModal';
+import { tellResult } from '@/lib/tellResult';
 import NextGames from './NextGames';
 import { copyText } from '@/lib/copyText';
 import type { GameState, ActionType, Character } from '@/lib/types';
@@ -421,6 +422,14 @@ export default function GameBoard({ roomId, playerId, initialState, isOnline }: 
   // While the ticker / overlay is replaying events, always freeze the action panel
   // so the board and narrative stay in sync before the human is asked to act.
   const tickerActive = !!ticker || !!eventOverlay;
+  // ティッカーが最後まで流れてから結果の画面を出す
+  const showResult = state.phase === 'game_over' && !tickerActive;
+  useEffect(() => {
+    if (!showResult) return;
+    // 決着した直後の一瞬だけ、ティッカーが動きだす前に true になる。結果の画面が出るまで待つ
+    const t = setTimeout(() => tellResult(roomId, state.winner === playerId ? 'w' : 'l', isOnline ? 'online' : 'cpu', 1), 500);
+    return () => clearTimeout(t);
+  }, [showResult, roomId, playerId, state.winner, isOnline]);
   // CPU戦で自分が脱落後、2秒待ってからスキップボタンを表示（誤タップ防止）
   const showElimSkip = elimSkipReady && !isOnline && me != null && !me.isAlive && tickerActive && !skipRequested;
 
@@ -542,7 +551,7 @@ export default function GameBoard({ roomId, playerId, initialState, isOnline }: 
   // Delay the result screen until the ticker/overlay has finished showing
   // the final events (elimination, victory). Once tickerActive becomes false
   // after the last ticker entry drains, this re-renders and shows the screen.
-  if (state.phase === 'game_over' && !tickerActive) {
+  if (showResult) {
     const winner = state.players.find(p => p.id === state.winner);
     const iWon = state.winner === playerId;
     return (
