@@ -1,7 +1,8 @@
 import { NextResponse } from 'next/server';
 import { v4 as uuidv4 } from 'uuid';
-import { getRoom, setRoom } from '@/lib/store';
+import { changeRoom, getRoom, setRoom } from '@/lib/store';
 import { removeLobbyEntry } from '@/lib/lobby-store';
+import { StoreDownError, isFirebaseRoom } from '@/lib/firebase-rooms';
 import {
   declareAction,
   submitReaction,
@@ -149,6 +150,93 @@ function processCPUTurns(state: GameState): GameState {
   return s;
 }
 
+/** 押せない人・押せない場面。理由をそのまま画面に出す */
+class Refuse extends Error {
+  constructor(message: string, readonly status: number) { super(message); }
+}
+
+/** 1手進めた盤面を返す。何も変えないときは null */
+function play(state: GameState, body: ActionBody): GameState | null {
+  switch (body.type) {
+    case 'start_game': {
+      if (state.phase !== 'lobby') return null;
+      if (state.hostId !== body.playerId) {
+        throw new Refuse('始められるのは部屋を作った人だけです。', 403);
+      }
+      const playerDefs = state.players.map(p => ({ id: p.id, name: p.name, isCPU: p.isCPU }));
+      let cpuIdx = playerDefs.filter(p => p.isCPU).length + 1;
+      // Add requested CPUs from host, then ensure minimum 2 players
+      // CPUの数を選んだあとに人が入ると6人を超えるので、ここで6人までにそろえる
+      const requestedCPUs = Math.min(body.cpuCount ?? 0, 6 - playerDefs.length);
+      for (let i = 0; i < requestedCPUs; i++) {
+        playerDefs.push({ id: uuidv4(), name: `CPU ${cpuIdx++}`, isCPU: true });
+      }
+      while (playerDefs.length < 2) {
+        playerDefs.push({ id: uuidv4(), name: `CPU ${cpuIdx++}`, isCPU: true });
+      }
+      const started = createGame(playerDefs, state.hostId);
+      started.id = state.id;
+      started.isPublic = state.isPublic; // preserve so lobby entry is removed
+      started.skipTimeoutSec = state.skipTimeoutSec;
+      state = processCPUTurns(started);
+      break;
+    }
+
+    case 'declare_action': {
+      const current = getCurrentPlayer(state);
+      if (current.id !== body.playerId) {
+        throw new Refuse('いまはあなたの番ではありません。', 400);
+      }
+      // 2回押し。1回目でもう宣言は済んでいる
+      if (state.phase !== 'action_select') return null;
+      state = declareAction(state, body.playerId, body.action, body.targetId);
+      state = processCPUTurns(state);
+      break;
+    }
+
+    case 'react': {
+      state = submitReaction(state, body.playerId, body.reaction, body.blockCharacter);
+      state = processCPUTurns(state);
+      break;
+    }
+
+    case 'react_block': {
+      state = submitBlockReaction(state, body.playerId, body.reaction);
+      state = processCPUTurns(state);
+      break;
+    }
+
+    case 'resolve_challenge': {
+      // もう開いたあとに、もう一度届いたもの（2回押し・やり直し）は数えない
+      if (state.phase !== 'resolving_challenge' && state.phase !== 'resolving_block_challenge') return null;
+      state = resolveChallenge(state, body.cardId);
+      state = processCPUTurns(state);
+      break;
+    }
+
+    case 'lose_influence': {
+      state = chooseLoseInfluence(state, body.playerId, body.cardId);
+      state = processCPUTurns(state);
+      break;
+    }
+
+    case 'exchange': {
+      state = completeExchange(state, body.playerId, body.keptCardIds);
+      state = processCPUTurns(state);
+      break;
+    }
+
+    case 'skip_player': {
+      // 時間切れは全員の画面から同時に届く。1つ目で進んだあとの分は数えない
+      if (body.clientState && body.clientState.lastUpdated !== state.lastUpdated) return null;
+      state = autoHandlePlayer(state, body.targetPlayerId);
+      state = processCPUTurns(state);
+      break;
+    }
+  }
+  return state;
+}
+
 export async function POST(req: Request, { params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
   const body = await req.json() as ActionBody;
@@ -157,91 +245,29 @@ export async function POST(req: Request, { params }: { params: Promise<{ id: str
   // to be the latest state returned by the previous action response.
   // getRoom may return stale state from another serverless instance, which causes
   // pa.challengerId to be from an old state and the wrong player to lose a card.
-  const isCPUGame = !!(body.clientState && body.clientState.players.filter(p => !p.isCPU).length === 1);
-  let state = (isCPUGame && body.clientState) ? body.clientState : await getRoom(id);
-  if (!state && body.clientState) state = body.clientState;
-  if (!state) return NextResponse.json({ error: '部屋が見つかりません。' }, { status: 404 });
+  // Firebase の部屋は毎回読み直すので、画面から送られた盤面は使わない。
+  const sent = isFirebaseRoom(id) ? undefined : body.clientState;
+  const isCPUGame = !!sent && sent.players.filter(p => !p.isCPU).length === 1;
 
   try {
-    switch (body.type) {
-      case 'start_game': {
-        if (state.phase !== 'lobby') break;
-        if (state.hostId !== body.playerId) {
-          return NextResponse.json({ error: '始められるのは部屋を作った人だけです。' }, { status: 403 });
-        }
-        const playerDefs = state.players.map(p => ({ id: p.id, name: p.name, isCPU: p.isCPU }));
-        let cpuIdx = playerDefs.filter(p => p.isCPU).length + 1;
-        // Add requested CPUs from host, then ensure minimum 2 players
-        // CPUの数を選んだあとに人が入ると6人を超えるので、ここで6人までにそろえる
-        const requestedCPUs = Math.min(body.cpuCount ?? 0, 6 - playerDefs.length);
-        for (let i = 0; i < requestedCPUs; i++) {
-          playerDefs.push({ id: uuidv4(), name: `CPU ${cpuIdx++}`, isCPU: true });
-        }
-        while (playerDefs.length < 2) {
-          playerDefs.push({ id: uuidv4(), name: `CPU ${cpuIdx++}`, isCPU: true });
-        }
-        const started = createGame(playerDefs, state.hostId);
-        started.id = state.id;
-        started.isPublic = state.isPublic; // preserve so lobby entry is removed
-        started.skipTimeoutSec = state.skipTimeoutSec;
-        state = processCPUTurns(started);
-        if (state.isPublic) {
-          try { await removeLobbyEntry(id); } catch { /* non-critical */ }
-        }
-        break;
-      }
-
-      case 'declare_action': {
-        const current = getCurrentPlayer(state);
-        if (current.id !== body.playerId) {
-          return NextResponse.json({ error: 'いまはあなたの番ではありません。' }, { status: 400 });
-        }
-        state = declareAction(state, body.playerId, body.action, body.targetId);
-        state = processCPUTurns(state);
-        break;
-      }
-
-      case 'react': {
-        state = submitReaction(state, body.playerId, body.reaction, body.blockCharacter);
-        state = processCPUTurns(state);
-        break;
-      }
-
-      case 'react_block': {
-        state = submitBlockReaction(state, body.playerId, body.reaction);
-        state = processCPUTurns(state);
-        break;
-      }
-
-      case 'resolve_challenge': {
-        state = resolveChallenge(state, body.cardId);
-        state = processCPUTurns(state);
-        break;
-      }
-
-      case 'lose_influence': {
-        state = chooseLoseInfluence(state, body.playerId, body.cardId);
-        state = processCPUTurns(state);
-        break;
-      }
-
-      case 'exchange': {
-        state = completeExchange(state, body.playerId, body.keptCardIds);
-        state = processCPUTurns(state);
-        break;
-      }
-
-      case 'skip_player': {
-        state = autoHandlePlayer(state, body.targetPlayerId);
-        state = processCPUTurns(state);
-        break;
-      }
+    let state: GameState | null;
+    if (sent && (isCPUGame || !(await getRoom(id)))) {
+      state = play(sent, body) ?? sent;
+      await setRoom(id, state);
+    } else {
+      state = await changeRoom(id, s => play(s, body));
     }
+    if (!state) return NextResponse.json({ error: '部屋が見つかりません。' }, { status: 404 });
+    if (body.type === 'start_game' && state.isPublic) {
+      try { await removeLobbyEntry(id); } catch { /* non-critical */ }
+    }
+    return NextResponse.json(state);
   } catch (e) {
+    if (e instanceof Refuse) return NextResponse.json({ error: e.message }, { status: e.status });
     console.error(e);
+    if (e instanceof StoreDownError) {
+      return NextResponse.json({ error: 'いま通信が混み合っています。少し待ってもう一度押してください。' }, { status: 503 });
+    }
     return NextResponse.json({ error: 'うまく進められませんでした。もう一度押してください。' }, { status: 500 });
   }
-
-  await setRoom(id, state);
-  return NextResponse.json(state);
 }

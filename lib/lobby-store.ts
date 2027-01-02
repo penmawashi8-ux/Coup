@@ -3,6 +3,7 @@
 // and an in-memory Map for local dev.
 
 import type { LobbyEntry } from './types';
+import { fbLobbyCount, fbLobbyList, fbLobbyPut, fbLobbyRemove, firebaseOn, isFirebaseRoom } from './firebase-rooms';
 
 declare global {
   // eslint-disable-next-line no-var
@@ -133,6 +134,14 @@ async function writeIndex(rooms: LobbyEntry[]): Promise<void> {
 export async function getLobbyList(): Promise<LobbyEntry[]> {
   const cutoff = Date.now() - ROOM_TTL_MS;
 
+  if (firebaseOn()) {
+    try {
+      return (await fbLobbyList(cutoff)).sort((a, b) => b.createdAt - a.createdAt);
+    } catch (e) {
+      console.error('[lobby-store] firebase list failed, using blob:', e);
+    }
+  }
+
   if (!useBlob()) {
     return Array.from(memRooms().values())
       .filter(r => r.createdAt > cutoff)
@@ -151,6 +160,7 @@ export async function getLobbyList(): Promise<LobbyEntry[]> {
 }
 
 export async function addLobbyEntry(entry: LobbyEntry): Promise<void> {
+  if (isFirebaseRoom(entry.id)) return fbLobbyPut(entry);
   if (!useBlob()) {
     memRooms().set(entry.id, entry);
     return;
@@ -162,6 +172,7 @@ export async function addLobbyEntry(entry: LobbyEntry): Promise<void> {
 }
 
 export async function updateLobbyPlayerCount(id: string, playerCount: number): Promise<void> {
+  if (isFirebaseRoom(id)) return fbLobbyCount(id, playerCount);
   if (!useBlob()) {
     const e = memRooms().get(id);
     if (e) memRooms().set(id, { ...e, playerCount });
@@ -177,6 +188,10 @@ export async function updateLobbyPlayerCount(id: string, playerCount: number): P
 }
 
 export async function removeLobbyEntry(id: string): Promise<void> {
+  if (isFirebaseRoom(id)) {
+    try { await fbLobbyRemove(id); } catch (e) { console.error('[lobby-store] firebase remove failed:', e); }
+    return;
+  }
   if (!useBlob()) {
     memRooms().delete(id);
     return;

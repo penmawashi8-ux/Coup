@@ -1,7 +1,7 @@
 import { NextResponse, after } from 'next/server';
 import { v4 as uuidv4 } from 'uuid';
 import { createGame } from '@/lib/game-engine';
-import { setRoom, removeOldRooms } from '@/lib/store';
+import { createOnlineRoom, setRoom, removeOldRooms } from '@/lib/store';
 import { addLobbyEntry } from '@/lib/lobby-store';
 import { isBadName } from '@/lib/ngName';
 
@@ -20,7 +20,7 @@ export async function POST(req: Request) {
     return NextResponse.json({ error: 'その名前は使えません。' }, { status: 400 });
   }
 
-  const roomId = uuidv4().slice(0, 6).toUpperCase();
+  const newCode = () => uuidv4().slice(0, 6).toUpperCase();
   const hostId = uuidv4();
 
   const players: Array<{ id: string; name: string; isCPU: boolean }> = [
@@ -40,6 +40,8 @@ export async function POST(req: Request) {
     state.isPublic = true;
     if (skipTimeoutSec && skipTimeoutSec > 0) state.skipTimeoutSec = skipTimeoutSec;
 
+    const roomId = await createOnlineRoom(state, newCode);
+
     let lobbyError: string | null = null;
     try {
       await addLobbyEntry({
@@ -54,7 +56,6 @@ export async function POST(req: Request) {
       console.error('[lobby] addLobbyEntry failed:', e);
     }
 
-    await setRoom(roomId, state, { force: true });
     after(async () => { await removeOldRooms(); });
     return NextResponse.json({ roomId, playerId: hostId, lobbyError });
   }
@@ -73,6 +74,7 @@ export async function POST(req: Request) {
   // 部屋を作るだけで1回使う。アクセスが1日200件を超えると
   // 作成だけで数日で枠を使い切り、オンライン対戦ごと止まってしまう。
   // 読まれない書き込みにその枠を使う理由がないのでやめる。
+  const roomId = newCode();
   await setRoom(roomId, state);
   // state も返す。サーバー側から部屋を引けなくても、
   // クライアントがこれを持っていればゲームを始められる。

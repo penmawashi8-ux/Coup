@@ -1,7 +1,11 @@
+// オンラインの部屋は Firebase に置く（lib/firebase-rooms.ts）。
+// Firebase が使えないときだけ、今までどおり @vercel/blob に置く。
+//
 // State store: uses @vercel/blob when BLOB_READ_WRITE_TOKEN is set (Vercel prod),
 // falls back to in-memory Map for local development.
 
 import type { GameState } from './types';
+import { fbCreate, fbGet, fbRemoveOld, fbReplace, firebaseOn, isFirebaseRoom } from './firebase-rooms';
 
 declare global {
   // eslint-disable-next-line no-var
@@ -123,6 +127,9 @@ async function blobSet(id: string, state: GameState): Promise<void> {
 }
 
 export async function getRoom(id: string): Promise<GameState | null> {
+  // Firebase の部屋は、別のインスタンスが進めているかもしれないので、毎回読みに行く
+  if (isFirebaseRoom(id)) return firebaseOn() ? (await fbGet(id))?.state ?? null : null;
+
   // Always check memory cache first (same instance hits)
   const cached = getMemoryRooms().get(id);
   if (cached) return cached;
@@ -153,6 +160,52 @@ function shouldSkipBlobWrite(state: GameState): boolean {
   return state.isCPUOnly === true;
 }
 
+/** オンラインの部屋を作る。Firebase に置けたら K で始まるコード、だめなら今までのコードを返す */
+export async function createOnlineRoom(state: GameState, newCode: () => string): Promise<string> {
+  if (firebaseOn()) {
+    try {
+      for (let i = 0; i < 5; i++) {
+        const id = `K${newCode().slice(0, 5)}`;
+        if (await fbCreate(id, state)) return id;
+      }
+    } catch (e) {
+      console.error('[store] firebase create failed, using blob:', e);
+    }
+  }
+  const id = newCode();
+  await setRoom(id, state, { force: true });
+  return id;
+}
+
+/**
+ * 読んで、変えて、書く。同時に別の人が書いていたら、新しい盤面を読み直してやり直す。
+ * fn が null を返したら、何も変えずに今の盤面を返す。
+ */
+export async function changeRoom(
+  id: string,
+  fn: (state: GameState) => GameState | null | Promise<GameState | null>,
+): Promise<GameState | null> {
+  if (!isFirebaseRoom(id)) {
+    const state = await getRoom(id);
+    if (!state) return null;
+    const next = await fn(state);
+    if (!next) return state;
+    await setRoom(id, next);
+    return next;
+  }
+  if (!firebaseOn()) return null;
+  for (let i = 0; i < 8; i++) {
+    const got = await fbGet(id);
+    if (!got) return null;
+    const next = await fn(got.state);
+    if (!next) return got.state;
+    const saved = await fbReplace(id, { ...next, rev: got.state.rev }, got.etag);
+    if (saved) return saved;
+    await new Promise(r => setTimeout(r, 20 + Math.random() * 80));
+  }
+  throw new Error('書き込みが重なり続けた');
+}
+
 export async function setRoom(
   id: string,
   state: GameState,
@@ -176,9 +229,14 @@ export async function setRoom(
 const OLD_MS = 24 * 60 * 60 * 1000;
 const CLEAN_EVERY_MS = 6 * 60 * 60 * 1000;
 let cleanedAt = 0;
+let fbCleanedAt = 0;
 
 export async function removeOldRooms(): Promise<number> {
   const now = Date.now();
+  if (firebaseOn() && now - fbCleanedAt > 10 * 60 * 1000) {
+    fbCleanedAt = now;
+    try { return await fbRemoveOld(now); } catch (e) { console.error('[store] fbRemoveOld failed:', e); }
+  }
   if (!useBlob() || now - cleanedAt < CLEAN_EVERY_MS) return 0;
   cleanedAt = now;
   try {

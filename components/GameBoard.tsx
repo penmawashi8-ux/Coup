@@ -11,6 +11,11 @@ import { sounds } from '@/lib/sounds';
 import { saveLocalState } from '@/lib/local-room';
 import { usePolling } from '@/lib/use-polling';
 
+/** 遅れて届いた古い盤面で、ゲームを巻き戻さないため */
+function isNotOlder(data: GameState, prev: GameState): boolean {
+  return data.rev && prev.rev ? data.rev >= prev.rev : data.lastUpdated >= prev.lastUpdated;
+}
+
 interface Props {
   roomId: string;
   playerId: string;
@@ -159,15 +164,19 @@ export default function GameBoard({ roomId, playerId, initialState, isOnline }: 
   const isMyTurn = currentPlayer?.id === playerId;
   const pa = state.pendingAction;
 
+  const revRef = useRef(0);
+  useEffect(() => { revRef.current = state.rev ?? 0; }, [state.rev]);
+
   const poll = useCallback(async () => {
     if (!isOnline) return;
     try {
-      const res = await fetch(`/api/room/${roomId}`);
-      if (res.ok) {
+      const res = await fetch(`/api/room/${roomId}?rev=${revRef.current}`, { cache: 'no-store' });
+      // 204 は「手元の盤面から進んでいない」
+      if (res.ok && res.status !== 204) {
         const data: GameState = await res.json();
         // Only accept state that is at least as fresh as what we have locally
         // to prevent stale serverless responses from rewinding the game.
-        setState(prev => (data.lastUpdated >= prev.lastUpdated ? data : prev));
+        setState(prev => (isNotOlder(data, prev) ? data : prev));
       }
     } catch { /* silent */ }
   }, [roomId, isOnline]);
@@ -271,7 +280,7 @@ export default function GameBoard({ roomId, playerId, initialState, isOnline }: 
         if (b.reaction === 'challenge') sounds.challenge();
         else if (b.reaction === 'block') sounds.block();
       }
-      setState(data);
+      setState(prev => (!isOnline || isNotOlder(data, prev) ? data : prev));
       setSelectedAction(null);
       setSelectedTarget(null);
       setSelectedCards([]);
@@ -368,8 +377,10 @@ export default function GameBoard({ roomId, playerId, initialState, isOnline }: 
     return null;
   })();
   // Reset auto-skip flag whenever the player we're waiting for changes
-  if (prevWaitingForIdRef.current !== waitingForId) {
-    prevWaitingForIdRef.current = waitingForId;
+  // 同じ人を続けて待つこともある（番を飛ばしたあと、その人がカードを選ぶなど）ので、場面も見る
+  const waitKey = waitingForId && `${waitingForId}/${state.lastUpdated}`;
+  if (prevWaitingForIdRef.current !== waitKey) {
+    prevWaitingForIdRef.current = waitKey;
     autoSkipSentRef.current = false;
   }
 
@@ -398,7 +409,9 @@ export default function GameBoard({ roomId, playerId, initialState, isOnline }: 
     if (!isOnline || !waitingForId || skipTimeoutSec === 0) return;
     if (elapsedSec >= skipTimeoutSec && !autoSkipSentRef.current) {
       autoSkipSentRef.current = true;
-      sendActionRef.current({ type: 'skip_player', playerId, targetPlayerId: waitingForId });
+      sendActionRef.current({ type: 'skip_player', playerId, targetPlayerId: waitingForId })
+        // 通信に失敗して場面が変わらなかったら、5秒後にもう一度送る
+        .then(() => setTimeout(() => { autoSkipSentRef.current = false; }, 5000));
     }
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [elapsedSec, waitingForId, skipTimeoutSec, isOnline]);

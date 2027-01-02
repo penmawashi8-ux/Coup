@@ -77,6 +77,8 @@ export interface GameState {
   password?: string;
   isPublic?: boolean;
   skipTimeoutSec?: number;
+  /** 何回目の書き込みか。Firebase に置いた部屋だけに付く。届いた盤面の新旧を比べる */
+  rev?: number;
   // CPU対戦（人間1人）として作られた部屋。
   // この部屋は誰とも共有されず、クライアントがポーリングもしないので、
   // 保存先のblobはページを再読み込みしたときしか読まれない。
